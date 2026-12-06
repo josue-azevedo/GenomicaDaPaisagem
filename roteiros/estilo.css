@@ -1,0 +1,22 @@
+/* Aparência das páginas do tutorial. Poucas regras, de propósito. */
+
+h1.title { font-size: 28px; margin-bottom: 4px; }
+h3.subtitle { font-size: 18px; color: #555; margin-top: 0; }
+h4.author, h4.date { font-size: 14px; color: #555; margin: 2px 0; font-weight: normal; }
+
+h1 { font-size: 24px; margin-top: 44px; padding-bottom: 4px; border-bottom: 1px solid #ddd; }
+h2 { font-size: 19px; margin-top: 32px; }
+
+/* Respiro entre o resultado de um comando e o texto que vem depois, e entre o texto e o comando seguinte. */
+pre + p, pre + div, pre + table { margin-top: 26px; }
+p + pre { margin-top: 18px; }
+
+/* Caixa discreta para apontar uma alternativa ao caminho principal. Menor e mais clara que o texto. */
+.alternativa { font-size: 13px; color: #555; border-left: 3px solid #c9d6c9; padding: 6px 12px; margin: 18px 0 22px 0; background: #fafbfa; }
+.alternativa p { margin: 0; }
+
+/* Aviso das páginas que ainda não estão prontas. */
+.em-construcao { border: 1px dashed #9a9a9a; padding: 14px 18px; margin: 22px 0; background: #fbfaf5; color: #444; }
+.em-construcao p { margin: 0; }
+
+img { max-width: 100%; }

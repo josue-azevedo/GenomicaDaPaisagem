@@ -1,0 +1,14 @@
+# Resultados que os roteiros geram de novo ao rodar
+outputs/
+
+# Arquivos brutos baixados pela página do mapa elaborado (grandes; o roteiro baixa de novo)
+dados/mapa_base/downloads/
+
+# Arquivos do sistema e do R
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+*.spin.R
+*.spin.Rmd
