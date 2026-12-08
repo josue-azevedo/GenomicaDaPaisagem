@@ -1,0 +1,1122 @@
+== Ken_120
+770148 + 0 in total (QC-passed reads + QC-failed reads)
+770142 + 0 primary
+0 + 0 secondary
+6 + 0 supplementary
+58 + 0 duplicates
+58 + 0 primary duplicates
+770148 + 0 mapped (100.00% : N/A)
+770142 + 0 primary mapped (100.00% : N/A)
+770142 + 0 paired in sequencing
+385071 + 0 read1
+385071 + 0 read2
+770126 + 0 properly paired (100.00% : N/A)
+770142 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_121
+582918 + 0 in total (QC-passed reads + QC-failed reads)
+582918 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+46 + 0 duplicates
+46 + 0 primary duplicates
+582918 + 0 mapped (100.00% : N/A)
+582918 + 0 primary mapped (100.00% : N/A)
+582918 + 0 paired in sequencing
+291459 + 0 read1
+291459 + 0 read2
+582918 + 0 properly paired (100.00% : N/A)
+582918 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_122
+288920 + 0 in total (QC-passed reads + QC-failed reads)
+288920 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+16 + 0 duplicates
+16 + 0 primary duplicates
+288920 + 0 mapped (100.00% : N/A)
+288920 + 0 primary mapped (100.00% : N/A)
+288920 + 0 paired in sequencing
+144460 + 0 read1
+144460 + 0 read2
+288920 + 0 properly paired (100.00% : N/A)
+288920 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_126
+915598 + 0 in total (QC-passed reads + QC-failed reads)
+915584 + 0 primary
+0 + 0 secondary
+14 + 0 supplementary
+124 + 0 duplicates
+124 + 0 primary duplicates
+915598 + 0 mapped (100.00% : N/A)
+915584 + 0 primary mapped (100.00% : N/A)
+915584 + 0 paired in sequencing
+457792 + 0 read1
+457792 + 0 read2
+915554 + 0 properly paired (100.00% : N/A)
+915584 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_127
+507268 + 0 in total (QC-passed reads + QC-failed reads)
+507264 + 0 primary
+0 + 0 secondary
+4 + 0 supplementary
+32 + 0 duplicates
+32 + 0 primary duplicates
+507268 + 0 mapped (100.00% : N/A)
+507264 + 0 primary mapped (100.00% : N/A)
+507264 + 0 paired in sequencing
+253632 + 0 read1
+253632 + 0 read2
+507254 + 0 properly paired (100.00% : N/A)
+507264 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_128
+533955 + 0 in total (QC-passed reads + QC-failed reads)
+533948 + 0 primary
+0 + 0 secondary
+7 + 0 supplementary
+30 + 0 duplicates
+30 + 0 primary duplicates
+533955 + 0 mapped (100.00% : N/A)
+533948 + 0 primary mapped (100.00% : N/A)
+533948 + 0 paired in sequencing
+266974 + 0 read1
+266974 + 0 read2
+533936 + 0 properly paired (100.00% : N/A)
+533948 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_129
+494391 + 0 in total (QC-passed reads + QC-failed reads)
+494388 + 0 primary
+0 + 0 secondary
+3 + 0 supplementary
+28 + 0 duplicates
+28 + 0 primary duplicates
+494391 + 0 mapped (100.00% : N/A)
+494388 + 0 primary mapped (100.00% : N/A)
+494388 + 0 paired in sequencing
+247194 + 0 read1
+247194 + 0 read2
+494384 + 0 properly paired (100.00% : N/A)
+494388 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_130
+994806 + 0 in total (QC-passed reads + QC-failed reads)
+994806 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+104 + 0 duplicates
+104 + 0 primary duplicates
+994806 + 0 mapped (100.00% : N/A)
+994806 + 0 primary mapped (100.00% : N/A)
+994806 + 0 paired in sequencing
+497403 + 0 read1
+497403 + 0 read2
+994804 + 0 properly paired (100.00% : N/A)
+994806 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_131
+407968 + 0 in total (QC-passed reads + QC-failed reads)
+407968 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+16 + 0 duplicates
+16 + 0 primary duplicates
+407968 + 0 mapped (100.00% : N/A)
+407968 + 0 primary mapped (100.00% : N/A)
+407968 + 0 paired in sequencing
+203984 + 0 read1
+203984 + 0 read2
+407964 + 0 properly paired (100.00% : N/A)
+407968 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_132
+565642 + 0 in total (QC-passed reads + QC-failed reads)
+565642 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+34 + 0 duplicates
+34 + 0 primary duplicates
+565642 + 0 mapped (100.00% : N/A)
+565642 + 0 primary mapped (100.00% : N/A)
+565642 + 0 paired in sequencing
+282821 + 0 read1
+282821 + 0 read2
+565640 + 0 properly paired (100.00% : N/A)
+565642 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_133
+614825 + 0 in total (QC-passed reads + QC-failed reads)
+614818 + 0 primary
+0 + 0 secondary
+7 + 0 supplementary
+58 + 0 duplicates
+58 + 0 primary duplicates
+614825 + 0 mapped (100.00% : N/A)
+614818 + 0 primary mapped (100.00% : N/A)
+614818 + 0 paired in sequencing
+307409 + 0 read1
+307409 + 0 read2
+614804 + 0 properly paired (100.00% : N/A)
+614818 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_135
+386205 + 0 in total (QC-passed reads + QC-failed reads)
+386202 + 0 primary
+0 + 0 secondary
+3 + 0 supplementary
+20 + 0 duplicates
+20 + 0 primary duplicates
+386205 + 0 mapped (100.00% : N/A)
+386202 + 0 primary mapped (100.00% : N/A)
+386202 + 0 paired in sequencing
+193101 + 0 read1
+193101 + 0 read2
+386196 + 0 properly paired (100.00% : N/A)
+386202 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_136
+555623 + 0 in total (QC-passed reads + QC-failed reads)
+555622 + 0 primary
+0 + 0 secondary
+1 + 0 supplementary
+52 + 0 duplicates
+52 + 0 primary duplicates
+555623 + 0 mapped (100.00% : N/A)
+555622 + 0 primary mapped (100.00% : N/A)
+555622 + 0 paired in sequencing
+277811 + 0 read1
+277811 + 0 read2
+555618 + 0 properly paired (100.00% : N/A)
+555622 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_137
+742416 + 0 in total (QC-passed reads + QC-failed reads)
+742412 + 0 primary
+0 + 0 secondary
+4 + 0 supplementary
+92 + 0 duplicates
+92 + 0 primary duplicates
+742416 + 0 mapped (100.00% : N/A)
+742412 + 0 primary mapped (100.00% : N/A)
+742412 + 0 paired in sequencing
+371206 + 0 read1
+371206 + 0 read2
+742404 + 0 properly paired (100.00% : N/A)
+742412 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_138
+605208 + 0 in total (QC-passed reads + QC-failed reads)
+605200 + 0 primary
+0 + 0 secondary
+8 + 0 supplementary
+48 + 0 duplicates
+48 + 0 primary duplicates
+605208 + 0 mapped (100.00% : N/A)
+605200 + 0 primary mapped (100.00% : N/A)
+605200 + 0 paired in sequencing
+302600 + 0 read1
+302600 + 0 read2
+605188 + 0 properly paired (100.00% : N/A)
+605200 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_140
+375671 + 0 in total (QC-passed reads + QC-failed reads)
+375666 + 0 primary
+0 + 0 secondary
+5 + 0 supplementary
+20 + 0 duplicates
+20 + 0 primary duplicates
+375671 + 0 mapped (100.00% : N/A)
+375666 + 0 primary mapped (100.00% : N/A)
+375666 + 0 paired in sequencing
+187833 + 0 read1
+187833 + 0 read2
+375658 + 0 properly paired (100.00% : N/A)
+375666 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_141
+335893 + 0 in total (QC-passed reads + QC-failed reads)
+335890 + 0 primary
+0 + 0 secondary
+3 + 0 supplementary
+14 + 0 duplicates
+14 + 0 primary duplicates
+335893 + 0 mapped (100.00% : N/A)
+335890 + 0 primary mapped (100.00% : N/A)
+335890 + 0 paired in sequencing
+167945 + 0 read1
+167945 + 0 read2
+335880 + 0 properly paired (100.00% : N/A)
+335890 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_142
+563939 + 0 in total (QC-passed reads + QC-failed reads)
+563932 + 0 primary
+0 + 0 secondary
+7 + 0 supplementary
+60 + 0 duplicates
+60 + 0 primary duplicates
+563939 + 0 mapped (100.00% : N/A)
+563932 + 0 primary mapped (100.00% : N/A)
+563932 + 0 paired in sequencing
+281966 + 0 read1
+281966 + 0 read2
+563930 + 0 properly paired (100.00% : N/A)
+563932 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_143
+735542 + 0 in total (QC-passed reads + QC-failed reads)
+735534 + 0 primary
+0 + 0 secondary
+8 + 0 supplementary
+86 + 0 duplicates
+86 + 0 primary duplicates
+735542 + 0 mapped (100.00% : N/A)
+735534 + 0 primary mapped (100.00% : N/A)
+735534 + 0 paired in sequencing
+367767 + 0 read1
+367767 + 0 read2
+735522 + 0 properly paired (100.00% : N/A)
+735534 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_145
+728500 + 0 in total (QC-passed reads + QC-failed reads)
+728500 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+50 + 0 duplicates
+50 + 0 primary duplicates
+728500 + 0 mapped (100.00% : N/A)
+728500 + 0 primary mapped (100.00% : N/A)
+728500 + 0 paired in sequencing
+364250 + 0 read1
+364250 + 0 read2
+728500 + 0 properly paired (100.00% : N/A)
+728500 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_147
+379664 + 0 in total (QC-passed reads + QC-failed reads)
+379662 + 0 primary
+0 + 0 secondary
+2 + 0 supplementary
+20 + 0 duplicates
+20 + 0 primary duplicates
+379664 + 0 mapped (100.00% : N/A)
+379662 + 0 primary mapped (100.00% : N/A)
+379662 + 0 paired in sequencing
+189831 + 0 read1
+189831 + 0 read2
+379658 + 0 properly paired (100.00% : N/A)
+379662 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_14
+580033 + 0 in total (QC-passed reads + QC-failed reads)
+580032 + 0 primary
+0 + 0 secondary
+1 + 0 supplementary
+30 + 0 duplicates
+30 + 0 primary duplicates
+580033 + 0 mapped (100.00% : N/A)
+580032 + 0 primary mapped (100.00% : N/A)
+580032 + 0 paired in sequencing
+290016 + 0 read1
+290016 + 0 read2
+580026 + 0 properly paired (100.00% : N/A)
+580032 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_151
+566582 + 0 in total (QC-passed reads + QC-failed reads)
+566578 + 0 primary
+0 + 0 secondary
+4 + 0 supplementary
+52 + 0 duplicates
+52 + 0 primary duplicates
+566582 + 0 mapped (100.00% : N/A)
+566578 + 0 primary mapped (100.00% : N/A)
+566578 + 0 paired in sequencing
+283289 + 0 read1
+283289 + 0 read2
+566564 + 0 properly paired (100.00% : N/A)
+566578 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_152
+250661 + 0 in total (QC-passed reads + QC-failed reads)
+250656 + 0 primary
+0 + 0 secondary
+5 + 0 supplementary
+12 + 0 duplicates
+12 + 0 primary duplicates
+250661 + 0 mapped (100.00% : N/A)
+250656 + 0 primary mapped (100.00% : N/A)
+250656 + 0 paired in sequencing
+125328 + 0 read1
+125328 + 0 read2
+250646 + 0 properly paired (100.00% : N/A)
+250656 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_163
+952434 + 0 in total (QC-passed reads + QC-failed reads)
+952434 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+136 + 0 duplicates
+136 + 0 primary duplicates
+952434 + 0 mapped (100.00% : N/A)
+952434 + 0 primary mapped (100.00% : N/A)
+952434 + 0 paired in sequencing
+476217 + 0 read1
+476217 + 0 read2
+952430 + 0 properly paired (100.00% : N/A)
+952434 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_164
+951058 + 0 in total (QC-passed reads + QC-failed reads)
+951058 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+112 + 0 duplicates
+112 + 0 primary duplicates
+951058 + 0 mapped (100.00% : N/A)
+951058 + 0 primary mapped (100.00% : N/A)
+951058 + 0 paired in sequencing
+475529 + 0 read1
+475529 + 0 read2
+951058 + 0 properly paired (100.00% : N/A)
+951058 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_165
+620848 + 0 in total (QC-passed reads + QC-failed reads)
+620848 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+66 + 0 duplicates
+66 + 0 primary duplicates
+620848 + 0 mapped (100.00% : N/A)
+620848 + 0 primary mapped (100.00% : N/A)
+620848 + 0 paired in sequencing
+310424 + 0 read1
+310424 + 0 read2
+620846 + 0 properly paired (100.00% : N/A)
+620848 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_167
+468676 + 0 in total (QC-passed reads + QC-failed reads)
+468676 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+26 + 0 duplicates
+26 + 0 primary duplicates
+468676 + 0 mapped (100.00% : N/A)
+468676 + 0 primary mapped (100.00% : N/A)
+468676 + 0 paired in sequencing
+234338 + 0 read1
+234338 + 0 read2
+468676 + 0 properly paired (100.00% : N/A)
+468676 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_171
+784012 + 0 in total (QC-passed reads + QC-failed reads)
+784010 + 0 primary
+0 + 0 secondary
+2 + 0 supplementary
+84 + 0 duplicates
+84 + 0 primary duplicates
+784012 + 0 mapped (100.00% : N/A)
+784010 + 0 primary mapped (100.00% : N/A)
+784010 + 0 paired in sequencing
+392005 + 0 read1
+392005 + 0 read2
+783996 + 0 properly paired (100.00% : N/A)
+784010 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_172
+413176 + 0 in total (QC-passed reads + QC-failed reads)
+413176 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+24 + 0 duplicates
+24 + 0 primary duplicates
+413176 + 0 mapped (100.00% : N/A)
+413176 + 0 primary mapped (100.00% : N/A)
+413176 + 0 paired in sequencing
+206588 + 0 read1
+206588 + 0 read2
+413176 + 0 properly paired (100.00% : N/A)
+413176 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_181
+739718 + 0 in total (QC-passed reads + QC-failed reads)
+739718 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+92 + 0 duplicates
+92 + 0 primary duplicates
+739718 + 0 mapped (100.00% : N/A)
+739718 + 0 primary mapped (100.00% : N/A)
+739718 + 0 paired in sequencing
+369859 + 0 read1
+369859 + 0 read2
+739714 + 0 properly paired (100.00% : N/A)
+739718 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_182
+661842 + 0 in total (QC-passed reads + QC-failed reads)
+661842 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+56 + 0 duplicates
+56 + 0 primary duplicates
+661842 + 0 mapped (100.00% : N/A)
+661842 + 0 primary mapped (100.00% : N/A)
+661842 + 0 paired in sequencing
+330921 + 0 read1
+330921 + 0 read2
+661838 + 0 properly paired (100.00% : N/A)
+661842 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_18
+279531 + 0 in total (QC-passed reads + QC-failed reads)
+279526 + 0 primary
+0 + 0 secondary
+5 + 0 supplementary
+8 + 0 duplicates
+8 + 0 primary duplicates
+279531 + 0 mapped (100.00% : N/A)
+279526 + 0 primary mapped (100.00% : N/A)
+279526 + 0 paired in sequencing
+139763 + 0 read1
+139763 + 0 read2
+279522 + 0 properly paired (100.00% : N/A)
+279526 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_20
+692345 + 0 in total (QC-passed reads + QC-failed reads)
+692338 + 0 primary
+0 + 0 secondary
+7 + 0 supplementary
+58 + 0 duplicates
+58 + 0 primary duplicates
+692345 + 0 mapped (100.00% : N/A)
+692338 + 0 primary mapped (100.00% : N/A)
+692338 + 0 paired in sequencing
+346169 + 0 read1
+346169 + 0 read2
+692328 + 0 properly paired (100.00% : N/A)
+692338 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_228
+568813 + 0 in total (QC-passed reads + QC-failed reads)
+568810 + 0 primary
+0 + 0 secondary
+3 + 0 supplementary
+48 + 0 duplicates
+48 + 0 primary duplicates
+568813 + 0 mapped (100.00% : N/A)
+568810 + 0 primary mapped (100.00% : N/A)
+568810 + 0 paired in sequencing
+284405 + 0 read1
+284405 + 0 read2
+568802 + 0 properly paired (100.00% : N/A)
+568810 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_229
+1418098 + 0 in total (QC-passed reads + QC-failed reads)
+1418088 + 0 primary
+0 + 0 secondary
+10 + 0 supplementary
+326 + 0 duplicates
+326 + 0 primary duplicates
+1418098 + 0 mapped (100.00% : N/A)
+1418088 + 0 primary mapped (100.00% : N/A)
+1418088 + 0 paired in sequencing
+709044 + 0 read1
+709044 + 0 read2
+1418072 + 0 properly paired (100.00% : N/A)
+1418088 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_230
+573735 + 0 in total (QC-passed reads + QC-failed reads)
+573730 + 0 primary
+0 + 0 secondary
+5 + 0 supplementary
+36 + 0 duplicates
+36 + 0 primary duplicates
+573735 + 0 mapped (100.00% : N/A)
+573730 + 0 primary mapped (100.00% : N/A)
+573730 + 0 paired in sequencing
+286865 + 0 read1
+286865 + 0 read2
+573722 + 0 properly paired (100.00% : N/A)
+573730 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_245
+698192 + 0 in total (QC-passed reads + QC-failed reads)
+698192 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+56 + 0 duplicates
+56 + 0 primary duplicates
+698192 + 0 mapped (100.00% : N/A)
+698192 + 0 primary mapped (100.00% : N/A)
+698192 + 0 paired in sequencing
+349096 + 0 read1
+349096 + 0 read2
+698190 + 0 properly paired (100.00% : N/A)
+698192 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_252
+885658 + 0 in total (QC-passed reads + QC-failed reads)
+885658 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+98 + 0 duplicates
+98 + 0 primary duplicates
+885658 + 0 mapped (100.00% : N/A)
+885658 + 0 primary mapped (100.00% : N/A)
+885658 + 0 paired in sequencing
+442829 + 0 read1
+442829 + 0 read2
+885656 + 0 properly paired (100.00% : N/A)
+885658 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_254
+699764 + 0 in total (QC-passed reads + QC-failed reads)
+699764 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+48 + 0 duplicates
+48 + 0 primary duplicates
+699764 + 0 mapped (100.00% : N/A)
+699764 + 0 primary mapped (100.00% : N/A)
+699764 + 0 paired in sequencing
+349882 + 0 read1
+349882 + 0 read2
+699764 + 0 properly paired (100.00% : N/A)
+699764 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_39
+705858 + 0 in total (QC-passed reads + QC-failed reads)
+705852 + 0 primary
+0 + 0 secondary
+6 + 0 supplementary
+58 + 0 duplicates
+58 + 0 primary duplicates
+705858 + 0 mapped (100.00% : N/A)
+705852 + 0 primary mapped (100.00% : N/A)
+705852 + 0 paired in sequencing
+352926 + 0 read1
+352926 + 0 read2
+705836 + 0 properly paired (100.00% : N/A)
+705852 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_40
+1571635 + 0 in total (QC-passed reads + QC-failed reads)
+1571628 + 0 primary
+0 + 0 secondary
+7 + 0 supplementary
+330 + 0 duplicates
+330 + 0 primary duplicates
+1571635 + 0 mapped (100.00% : N/A)
+1571628 + 0 primary mapped (100.00% : N/A)
+1571628 + 0 paired in sequencing
+785814 + 0 read1
+785814 + 0 read2
+1571606 + 0 properly paired (100.00% : N/A)
+1571628 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_42
+949929 + 0 in total (QC-passed reads + QC-failed reads)
+949922 + 0 primary
+0 + 0 secondary
+7 + 0 supplementary
+108 + 0 duplicates
+108 + 0 primary duplicates
+949929 + 0 mapped (100.00% : N/A)
+949922 + 0 primary mapped (100.00% : N/A)
+949922 + 0 paired in sequencing
+474961 + 0 read1
+474961 + 0 read2
+949904 + 0 properly paired (100.00% : N/A)
+949922 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_43
+524933 + 0 in total (QC-passed reads + QC-failed reads)
+524928 + 0 primary
+0 + 0 secondary
+5 + 0 supplementary
+28 + 0 duplicates
+28 + 0 primary duplicates
+524933 + 0 mapped (100.00% : N/A)
+524928 + 0 primary mapped (100.00% : N/A)
+524928 + 0 paired in sequencing
+262464 + 0 read1
+262464 + 0 read2
+524914 + 0 properly paired (100.00% : N/A)
+524928 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_50
+611686 + 0 in total (QC-passed reads + QC-failed reads)
+611682 + 0 primary
+0 + 0 secondary
+4 + 0 supplementary
+58 + 0 duplicates
+58 + 0 primary duplicates
+611686 + 0 mapped (100.00% : N/A)
+611682 + 0 primary mapped (100.00% : N/A)
+611682 + 0 paired in sequencing
+305841 + 0 read1
+305841 + 0 read2
+611670 + 0 properly paired (100.00% : N/A)
+611682 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_57
+401768 + 0 in total (QC-passed reads + QC-failed reads)
+401764 + 0 primary
+0 + 0 secondary
+4 + 0 supplementary
+22 + 0 duplicates
+22 + 0 primary duplicates
+401768 + 0 mapped (100.00% : N/A)
+401764 + 0 primary mapped (100.00% : N/A)
+401764 + 0 paired in sequencing
+200882 + 0 read1
+200882 + 0 read2
+401756 + 0 properly paired (100.00% : N/A)
+401764 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_62
+875034 + 0 in total (QC-passed reads + QC-failed reads)
+875030 + 0 primary
+0 + 0 secondary
+4 + 0 supplementary
+88 + 0 duplicates
+88 + 0 primary duplicates
+875034 + 0 mapped (100.00% : N/A)
+875030 + 0 primary mapped (100.00% : N/A)
+875030 + 0 paired in sequencing
+437515 + 0 read1
+437515 + 0 read2
+875016 + 0 properly paired (100.00% : N/A)
+875030 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_67
+1145020 + 0 in total (QC-passed reads + QC-failed reads)
+1145008 + 0 primary
+0 + 0 secondary
+12 + 0 supplementary
+166 + 0 duplicates
+166 + 0 primary duplicates
+1145020 + 0 mapped (100.00% : N/A)
+1145008 + 0 primary mapped (100.00% : N/A)
+1145008 + 0 paired in sequencing
+572504 + 0 read1
+572504 + 0 read2
+1144984 + 0 properly paired (100.00% : N/A)
+1145008 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_68
+412602 + 0 in total (QC-passed reads + QC-failed reads)
+412602 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+20 + 0 duplicates
+20 + 0 primary duplicates
+412602 + 0 mapped (100.00% : N/A)
+412602 + 0 primary mapped (100.00% : N/A)
+412602 + 0 paired in sequencing
+206301 + 0 read1
+206301 + 0 read2
+412602 + 0 properly paired (100.00% : N/A)
+412602 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_69
+657895 + 0 in total (QC-passed reads + QC-failed reads)
+657894 + 0 primary
+0 + 0 secondary
+1 + 0 supplementary
+52 + 0 duplicates
+52 + 0 primary duplicates
+657895 + 0 mapped (100.00% : N/A)
+657894 + 0 primary mapped (100.00% : N/A)
+657894 + 0 paired in sequencing
+328947 + 0 read1
+328947 + 0 read2
+657888 + 0 properly paired (100.00% : N/A)
+657894 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_74
+631311 + 0 in total (QC-passed reads + QC-failed reads)
+631300 + 0 primary
+0 + 0 secondary
+11 + 0 supplementary
+68 + 0 duplicates
+68 + 0 primary duplicates
+631311 + 0 mapped (100.00% : N/A)
+631300 + 0 primary mapped (100.00% : N/A)
+631300 + 0 paired in sequencing
+315650 + 0 read1
+315650 + 0 read2
+631284 + 0 properly paired (100.00% : N/A)
+631300 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_75
+246860 + 0 in total (QC-passed reads + QC-failed reads)
+246860 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+8 + 0 duplicates
+8 + 0 primary duplicates
+246860 + 0 mapped (100.00% : N/A)
+246860 + 0 primary mapped (100.00% : N/A)
+246860 + 0 paired in sequencing
+123430 + 0 read1
+123430 + 0 read2
+246860 + 0 properly paired (100.00% : N/A)
+246860 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_76
+438836 + 0 in total (QC-passed reads + QC-failed reads)
+438836 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+24 + 0 duplicates
+24 + 0 primary duplicates
+438836 + 0 mapped (100.00% : N/A)
+438836 + 0 primary mapped (100.00% : N/A)
+438836 + 0 paired in sequencing
+219418 + 0 read1
+219418 + 0 read2
+438836 + 0 properly paired (100.00% : N/A)
+438836 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_77
+555236 + 0 in total (QC-passed reads + QC-failed reads)
+555236 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+30 + 0 duplicates
+30 + 0 primary duplicates
+555236 + 0 mapped (100.00% : N/A)
+555236 + 0 primary mapped (100.00% : N/A)
+555236 + 0 paired in sequencing
+277618 + 0 read1
+277618 + 0 read2
+555232 + 0 properly paired (100.00% : N/A)
+555236 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_78
+562540 + 0 in total (QC-passed reads + QC-failed reads)
+562540 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+26 + 0 duplicates
+26 + 0 primary duplicates
+562540 + 0 mapped (100.00% : N/A)
+562540 + 0 primary mapped (100.00% : N/A)
+562540 + 0 paired in sequencing
+281270 + 0 read1
+281270 + 0 read2
+562540 + 0 properly paired (100.00% : N/A)
+562540 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_79
+579810 + 0 in total (QC-passed reads + QC-failed reads)
+579810 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+40 + 0 duplicates
+40 + 0 primary duplicates
+579810 + 0 mapped (100.00% : N/A)
+579810 + 0 primary mapped (100.00% : N/A)
+579810 + 0 paired in sequencing
+289905 + 0 read1
+289905 + 0 read2
+579806 + 0 properly paired (100.00% : N/A)
+579810 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_82
+435046 + 0 in total (QC-passed reads + QC-failed reads)
+435046 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+44 + 0 duplicates
+44 + 0 primary duplicates
+435046 + 0 mapped (100.00% : N/A)
+435046 + 0 primary mapped (100.00% : N/A)
+435046 + 0 paired in sequencing
+217523 + 0 read1
+217523 + 0 read2
+435046 + 0 properly paired (100.00% : N/A)
+435046 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_83
+511214 + 0 in total (QC-passed reads + QC-failed reads)
+511214 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+30 + 0 duplicates
+30 + 0 primary duplicates
+511214 + 0 mapped (100.00% : N/A)
+511214 + 0 primary mapped (100.00% : N/A)
+511214 + 0 paired in sequencing
+255607 + 0 read1
+255607 + 0 read2
+511214 + 0 properly paired (100.00% : N/A)
+511214 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_86
+824657 + 0 in total (QC-passed reads + QC-failed reads)
+824650 + 0 primary
+0 + 0 secondary
+7 + 0 supplementary
+92 + 0 duplicates
+92 + 0 primary duplicates
+824657 + 0 mapped (100.00% : N/A)
+824650 + 0 primary mapped (100.00% : N/A)
+824650 + 0 paired in sequencing
+412325 + 0 read1
+412325 + 0 read2
+824630 + 0 properly paired (100.00% : N/A)
+824650 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_87
+791977 + 0 in total (QC-passed reads + QC-failed reads)
+791968 + 0 primary
+0 + 0 secondary
+9 + 0 supplementary
+94 + 0 duplicates
+94 + 0 primary duplicates
+791977 + 0 mapped (100.00% : N/A)
+791968 + 0 primary mapped (100.00% : N/A)
+791968 + 0 paired in sequencing
+395984 + 0 read1
+395984 + 0 read2
+791956 + 0 properly paired (100.00% : N/A)
+791968 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_88
+740228 + 0 in total (QC-passed reads + QC-failed reads)
+740228 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+78 + 0 duplicates
+78 + 0 primary duplicates
+740228 + 0 mapped (100.00% : N/A)
+740228 + 0 primary mapped (100.00% : N/A)
+740228 + 0 paired in sequencing
+370114 + 0 read1
+370114 + 0 read2
+740224 + 0 properly paired (100.00% : N/A)
+740228 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_91
+360090 + 0 in total (QC-passed reads + QC-failed reads)
+360088 + 0 primary
+0 + 0 secondary
+2 + 0 supplementary
+24 + 0 duplicates
+24 + 0 primary duplicates
+360090 + 0 mapped (100.00% : N/A)
+360088 + 0 primary mapped (100.00% : N/A)
+360088 + 0 paired in sequencing
+180044 + 0 read1
+180044 + 0 read2
+360088 + 0 properly paired (100.00% : N/A)
+360088 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_92
+400948 + 0 in total (QC-passed reads + QC-failed reads)
+400942 + 0 primary
+0 + 0 secondary
+6 + 0 supplementary
+18 + 0 duplicates
+18 + 0 primary duplicates
+400948 + 0 mapped (100.00% : N/A)
+400942 + 0 primary mapped (100.00% : N/A)
+400942 + 0 paired in sequencing
+200471 + 0 read1
+200471 + 0 read2
+400930 + 0 properly paired (100.00% : N/A)
+400942 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_93
+604794 + 0 in total (QC-passed reads + QC-failed reads)
+604794 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+42 + 0 duplicates
+42 + 0 primary duplicates
+604794 + 0 mapped (100.00% : N/A)
+604794 + 0 primary mapped (100.00% : N/A)
+604794 + 0 paired in sequencing
+302397 + 0 read1
+302397 + 0 read2
+604794 + 0 properly paired (100.00% : N/A)
+604794 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_99
+235314 + 0 in total (QC-passed reads + QC-failed reads)
+235314 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+6 + 0 duplicates
+6 + 0 primary duplicates
+235314 + 0 mapped (100.00% : N/A)
+235314 + 0 primary mapped (100.00% : N/A)
+235314 + 0 paired in sequencing
+117657 + 0 read1
+117657 + 0 read2
+235314 + 0 properly paired (100.00% : N/A)
+235314 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+== Ken_M28522
+826837 + 0 in total (QC-passed reads + QC-failed reads)
+826828 + 0 primary
+0 + 0 secondary
+9 + 0 supplementary
+104 + 0 duplicates
+104 + 0 primary duplicates
+826837 + 0 mapped (100.00% : N/A)
+826828 + 0 primary mapped (100.00% : N/A)
+826828 + 0 paired in sequencing
+413414 + 0 read1
+413414 + 0 read2
+826812 + 0 properly paired (100.00% : N/A)
+826828 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)

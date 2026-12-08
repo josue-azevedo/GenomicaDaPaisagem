@@ -2,12 +2,12 @@
 # Rode este arquivo sempre que mudar um roteiro. Assim a página e o script enxuto nunca ficam diferentes do roteiro.
 # Instalação (rodar só uma vez): install.packages("rmarkdown")
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+# Este arquivo deve ser rodado com o R já na pasta do projeto (a que contém as pastas "dados" e "roteiros"). Se não estiver, vá para ela antes, com setwd().
+base_dir <- getwd()
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
-
-setwd(base_dir)
+if (!dir.exists("roteiros") | !dir.exists("dados")) {
+  stop("O R não está na pasta do projeto. Use setwd() para ir até ela e rode de novo.")
+}
 
 # Entram os roteiros principais (nome começando com número), as páginas de alternativa (nome começando com "alt_") e a página inicial do site (index.R).
 roteiros <- list.files("roteiros", pattern = "^(index|[0-9]+_.*|alt_.*)\\.R$", full.names = TRUE)
@@ -21,13 +21,37 @@ dir.create("paginas", showWarnings = FALSE)
 
 dir.create("scripts_enxutos", showWarnings = FALSE)
 
+# Navegação entre roteiros. Juntamos o arquivo e o título de cada roteiro principal (os que começam com número) numa lista, e ela entra em todas as páginas junto com o código de roteiros/_navegacao.js. É isso que põe os roteiros no índice lateral e os links de anterior e próximo no fim da página.
+principais <- roteiros[grepl("^[0-9]+_", basename(roteiros))]
+
+itens <- character(0)
+
+for (roteiro in principais) {
+  linhas <- readLines(roteiro, encoding = "UTF-8")
+  titulo <- sub("^#' title: *\"?(.*?)\"? *$", "\\1", linhas[grepl("^#' title:", linhas)][1])
+  itens <- c(itens, paste0('{arquivo: "', sub("\\.R$", ".html", basename(roteiro)), '", titulo: "', titulo, '"}'))
+}
+
+navegacao <- file.path(tempdir(), "navegacao.html")
+
+writeLines(c("<script>", paste0("var roteiros_do_tutorial = [", paste(itens, collapse = ", "), "];"), readLines(file.path("roteiros", "_navegacao.js"), encoding = "UTF-8"), "</script>"), navegacao, useBytes = TRUE)
+
 # Nas páginas, não mostrar as mensagens e os avisos que os pacotes soltam ao carregar. Erros continuam interrompendo a geração.
 knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+
+# Roteiros que deram erro (por exemplo, por faltar um pacote). O gerador anota e segue para o próximo, em vez de parar.
+falhas <- character(0)
 
 for (roteiro in roteiros) {
 
   # 1. A página. O R roda o roteiro inteiro, do início ao fim, e guarda o que cada comando mostra.
-  rmarkdown::render(roteiro, output_dir = "paginas", knit_root_dir = base_dir, quiet = TRUE)
+  resultado <- tryCatch(rmarkdown::render(roteiro, output_dir = "paginas", knit_root_dir = base_dir, quiet = TRUE, output_options = list(includes = rmarkdown::includes(in_header = navegacao))), error = function(erro) erro)
+
+  if (inherits(resultado, "error")) {
+    falhas <- c(falhas, paste0(basename(roteiro), ": ", conditionMessage(resultado)))
+    cat("NÃO GERADO: ", basename(roteiro), "\n", sep = "")
+    next
+  }
 
   cat("Salvo em: ", file.path("paginas", sub("\\.R$", ".html", basename(roteiro))), "\n", sep = "")
 
@@ -79,4 +103,11 @@ for (roteiro in roteiros) {
   writeLines(c(cabecalho, linhas), file.path("scripts_enxutos", basename(roteiro)), useBytes = TRUE)
 
   cat("Salvo em: ", file.path("scripts_enxutos", basename(roteiro)), "\n", sep = "")
+}
+
+# Resumo do que não foi gerado, com a mensagem de erro de cada um.
+if (length(falhas) > 0) {
+  cat("\nRoteiros que não foram gerados:\n", paste0("- ", falhas, collapse = "\n"), "\n", sep = "")
+} else {
+  cat("\nTodas as páginas foram geradas.\n")
 }

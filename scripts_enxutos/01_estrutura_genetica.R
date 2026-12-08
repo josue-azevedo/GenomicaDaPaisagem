@@ -1,4 +1,4 @@
-# 1. Estrutura genética a partir de uma tabela de SNPs
+# 1. Estrutura genética a partir de SNPs
 # Versão enxuta do roteiro. A versão com as explicações e a saída de cada comando está na página do tutorial.
 
 # -----------------------------------------------------------------------
@@ -13,10 +13,11 @@ library(ggplot2)      # figuras
 library(scatterpie)   # gráficos de pizza sobre mapas
 library(ggspatial)    # barra de escala
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Troque pelo caminho dela no seu computador.
+base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
+# No Mac e no Linux o caminho tem esta forma:
+# base_dir <- "/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
 # A partir daqui o R trabalha dentro da pasta do projeto, e todos os caminhos são escritos a partir dela.
 setwd(base_dir)
@@ -101,9 +102,23 @@ faltantes_snp <- colMeans(is.na(genotipes))
 
 summary(faltantes_snp)
 
-hist(faltantes_snp, breaks = 40, col = "grey60", border = "white", xlab = "Proporção de indivíduos sem o SNP", ylab = "Número de SNPs", main = "Dados faltantes por SNP")
+# Dois painéis lado a lado: à esquerda a contagem de SNPs como ela é, à direita a mesma contagem em escala logarítmica.
+par(mfrow = c(1, 2))
+
+histograma <- hist(faltantes_snp, breaks = 40, col = "grey60", border = "white", xlab = "Proporção de indivíduos sem o SNP", ylab = "Número de SNPs", main = "Dados faltantes por SNP")
 
 abline(v = 0.2, col = "red", lty = 2)
+
+# hist() devolve os limites e a contagem de cada faixa. Com eles redesenhamos as mesmas barras em escala logarítmica, em que as faixas com poucos SNPs também aparecem. Faixas sem nenhum SNP ficam sem barra.
+com_snps <- histograma$counts > 0
+
+plot(range(histograma$breaks), c(1, max(histograma$counts)), type = "n", log = "y", frame.plot = FALSE, xlab = "Proporção de indivíduos sem o SNP", ylab = "Número de SNPs (escala logarítmica)", main = "A mesma contagem em escala logarítmica")
+
+rect(histograma$breaks[-length(histograma$breaks)][com_snps], 0.5, histograma$breaks[-1][com_snps], histograma$counts[com_snps], col = "grey60", border = "white")
+
+abline(v = 0.2, col = "red", lty = 2)
+
+par(mfrow = c(1, 1))
 
 # Posição dos SNPs presentes em pelo menos 80% dos indivíduos (até 20% de dados faltantes).
 SNP_to_keep <- which(faltantes_snp <= 0.2)

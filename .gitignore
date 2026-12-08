@@ -12,3 +12,6 @@ dados/mapa_base/downloads/
 Rplots.pdf
 *.spin.R
 *.spin.Rmd
+
+# Pastas temporárias que a geração das páginas deixa quando é interrompida (as páginas já trazem as figuras embutidas)
+paginas/*_files/

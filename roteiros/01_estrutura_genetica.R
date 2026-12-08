@@ -1,5 +1,5 @@
 #' ---
-#' title: "1. Estrutura genética a partir de uma tabela de SNPs"
+#' title: "1. Estrutura genética a partir de SNPs"
 #' subtitle: "Genômica da paisagem com *Kentropyx calcarata*"
 #' author: "Josué Azevedo"
 #' date: "`r format(Sys.Date(), '%d/%m/%Y')`"
@@ -12,15 +12,19 @@
 #'     css: estilo.css
 #' ---
 #'
+#' ::: {.em-construcao}
+#' **Roteiro em revisão.** O código roda do início ao fim, mas o texto e as escolhas ainda estão sendo conferidos.
+#' :::
+#'
 #' # Introdução
 #'
-#' Este tutorial começa onde o [guia de dados genômicos do INCT-GB](https://github.com/inct-gb/GuiaDadosGenomicos_INCT-GB) termina: você já tem uma tabela de SNPs e quer saber o que ela diz sobre a relação da espécie com a paisagem e o clima. A pergunta final é se as populações têm variação genética que permita persistir sob o clima futuro.
+#' Este tutorial começa onde o [guia de dados genômicos do INCT-GB](https://github.com/inct-gb/GuiaDadosGenomicos_INCT-GB) termina: você já tem uma tabela de SNPs e quer saber o que ela diz sobre a relação da espécie com a paisagem e o clima. A pergunta final é se as populações têm variação genética que permita persistir frente a diferentes cenários de mudanças climáticas.
 #'
-#' O exemplo é *Kentropyx calcarata*, um lagarto da família Teiidae que vive em florestas das terras baixas da Amazônia e do norte da Mata Atlântica. Os dados são os de Azevedo et al. (2024, *Diversity and Distributions*, [doi:10.1111/ddi.13860](https://doi.org/10.1111/ddi.13860)).
+#' O exemplo é *Kentropyx calcarata*, um lagarto da família Teiidae que vive em florestas das terras baixas da Amazônia e do norte da Mata Atlântica. Os dados e o pipeline analítico são os de Azevedo et al. (2024, *Diversity and Distributions*, [doi:10.1111/ddi.13860](https://doi.org/10.1111/ddi.13860)), que eu adapto neste tutorial.
 #'
 #' ![](figuras/introducao_amostragem.png)
 #'
-#' No mapa, os pontos cinza são os registros conhecidos da espécie e os pontos laranja são os 66 indivíduos com dados genômicos. O esquema à direita resume o caminho desses indivíduos até a tabela que usamos aqui. O DNA foi sequenciado por RAD-seq, técnica que lê só os trechos do genoma vizinhos aos pontos de corte de uma enzima de restrição, que são os mesmos em todos os indivíduos. As leituras foram montadas no iPyrad ([Eaton & Overcast 2020](https://doi.org/10.1093/bioinformatics/btz966)), que agrupa as leituras parecidas em loci e procura neles as posições que variam entre indivíduos: os SNPs.
+#' No mapa, os pontos cinza são os registros conhecidos da espécie ([Sheu et al. 2020](https://doi.org/10.1002/ece3.6091); Ribeiro-Júnior & Amaral 2016, *Zootaxa* 4205: 401-430) e os pontos laranja são os 66 indivíduos com dados genômicos. O esquema à direita resume o caminho desses indivíduos até a tabela que usamos aqui. O DNA foi sequenciado por RAD-seq, uma técnica de representação reduzida do genoma, que sequencia apenas os trechos vizinhos aos pontos de corte de uma enzima de restrição (no nosso caso, a SbfI). Como esses pontos de corte são os mesmos em todos os indivíduos, os mesmos trechos são sequenciados em todos eles. As leituras foram montadas no iPyrad ([Eaton & Overcast 2020](https://doi.org/10.1093/bioinformatics/btz966)), que agrupa as leituras parecidas em loci e procura neles as posições que variam entre indivíduos: os SNPs.
 #'
 #' ::: {.alternativa}
 #' **Alternativa.** Este tutorial segue o caminho de quem tem SNPs de representação reduzida do genoma (RAD-seq, ddRAD, GBS). Para quem tem um genoma de referência e indivíduos ressequenciados, o caminho até a tabela de genótipos é outro: [genomas de referência e ressequenciamento](alt_genomas_completos.html).
@@ -30,7 +34,7 @@
 #'
 #' ![](figuras/fluxo_geral.svg)
 #'
-#' Cada caixa é um roteiro, e este é o primeiro (em destaque). Aqui descrevemos a estrutura genética da espécie: quantos grupos genéticos existem, onde estão e quanto se misturam. Isso vem antes de tudo porque populações separadas por rios ou por distância acumulam diferenças genéticas que não têm relação com o clima. Se essa estrutura "neutra" não for descrita e descontada, ela aparece depois como falsa associação entre genótipo e ambiente.
+#' Cada caixa é um roteiro, e este é o primeiro (em destaque). Aqui descrevemos a estrutura genética da espécie: quantos grupos genéticos existem, onde estão e quanto se misturam. Isso vem antes de tudo porque populações separadas por rios ou por distância acumulam diferenças genéticas que não têm relação com o clima. **Se essa estrutura "neutra" não for descrita e descontada, ela aparece depois como falsa associação entre genótipo e ambiente** ([Excoffier et al. 2009](https://doi.org/10.1038/hdy.2009.74); [Coop et al. 2010](https://doi.org/10.1534/genetics.110.114819); [Meirmans 2012](https://doi.org/10.1111/j.1365-294X.2012.05578.x)).
 #'
 #' # Os arquivos
 #'
@@ -76,11 +80,11 @@
 #' mv tmp.012 ken_calcarata_1SNP-locus.012
 #' ```
 #'
-#' O filtro de MAF tira alelos raros, que em amostras pequenas se confundem com erro de sequenciamento. Ficar com um SNP por locus evita contar várias vezes a mesma informação, já que SNPs do mesmo fragmento são herdados juntos. Ao exportar, o VCFtools separa a matriz dos nomes: os genótipos vão para o arquivo `.012`, os nomes dos indivíduos para o `.012.indv` e os nomes dos loci para o `.012.pos`. Por isso lemos os três e juntamos de novo dentro do R.
+#' O filtro de MAF tira alelos raros, que em amostras pequenas se confundem com erro de sequenciamento. Ficar com um SNP por locus evita contar várias vezes a mesma informação, já que SNPs do mesmo fragmento são herdados juntos (com um genoma de referência também é possível medir o desequilíbrio de ligação diretamente e ficar com um SNP por janela ou por bloco de ligação). Ao exportar, o VCFtools separa a matriz dos nomes: os genótipos vão para o arquivo `.012`, os nomes dos indivíduos para o `.012.indv` e os nomes dos loci para o `.012.pos`. Por isso lemos os três e juntamos de novo dentro do R.
 #'
 #' # Antes de começar
 #'
-#' Daqui em diante tudo acontece no R. O roteiro usa cinco pacotes. O LEA faz a análise de estrutura genética e lê e grava os formatos de arquivo que ela usa. O sf lê e desenha dados espaciais, como contornos de países e rios. O ggplot2 faz as figuras mais trabalhadas, o scatterpie desenha os gráficos de pizza sobre o mapa e o ggspatial acrescenta a barra de escala.
+#' Daqui em diante tudo acontece no R. O roteiro usa cinco pacotes. O LEA faz a análise de estrutura genética e lê e grava os formatos de arquivo. O sf lê e desenha dados espaciais, como contornos de países e rios. O ggplot2 faz as figuras mais trabalhadas, o scatterpie desenha os gráficos de pizza sobre o mapa e o ggspatial acrescenta a barra de escala.
 
 # Instalação (rodar só uma vez). O LEA vem do Bioconductor: install.packages("BiocManager"); BiocManager::install("LEA")
 # Os demais: install.packages(c("sf", "ggplot2", "scatterpie", "ggspatial"))
@@ -92,18 +96,22 @@ library(ggspatial)    # barra de escala
 
 #' O R precisa saber onde está a pasta do projeto no seu computador. Esse é o único caminho que você precisa trocar: todos os outros são escritos a partir dele.
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+#+ eval=FALSE
+# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Troque pelo caminho dela no seu computador.
+base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
+# No Mac e no Linux o caminho tem esta forma:
+# base_dir <- "/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
 # A partir daqui o R trabalha dentro da pasta do projeto, e todos os caminhos são escritos a partir dela.
 setwd(base_dir)
 
+#+ eval=TRUE
+
 # Conferir se o R está na pasta certa: precisam aparecer "kentropyx" e "mapa_base".
 list.files("dados")
 
-#' Cada roteiro grava os seus resultados (tabelas, figuras, arquivos intermediários) numa subpasta própria dentro de `outputs`, com o mesmo nome do roteiro. Assim os dados originais nunca são alterados e fica fácil achar o que cada roteiro produziu.
+#' Cada roteiro grava os seus resultados (tabelas, figuras, arquivos intermediários) em uma subpasta própria dentro de `outputs`, com o mesmo nome do roteiro. Assim os dados originais nunca são alterados e fica fácil achar o que cada roteiro produziu.
 
 # Pasta de resultados deste roteiro.
 out_dir <- file.path("outputs", "01_estrutura_genetica")
@@ -113,6 +121,8 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 cat("Tudo o que este roteiro gravar fica em: ", out_dir, "\n", sep = "")
 
 #' # Ler a tabela de SNPs
+#'
+#' Abaixo vamos começar lendo a tabela de SNPs e vendo a quantidade de indivíduos e de SNPs.
 
 # file.path() monta o caminho de um arquivo juntando os nomes das pastas com a barra certa para cada sistema (Mac, Windows ou Linux).
 arquivo_012 <- file.path("dados", "kentropyx", "ken_calcarata090_1SNP-locus.012")
@@ -133,7 +143,7 @@ genotipes[1:6, 1:8]
 # Quantas células há de cada valor na matriz inteira.
 table(genotipes)
 
-#' Cada célula é o genótipo de um indivíduo num SNP, escrito como o número de cópias do alelo alternativo. Cada indivíduo tem duas cópias do genoma, uma de cada progenitor, então só há três possibilidades: 0 (nenhuma cópia: as duas são do alelo de referência), 1 (heterozigoto, uma cópia de cada alelo) e 2 (as duas cópias com o alelo alternativo). O 9 não é genótipo: é o código de dado faltante, usado quando aquele locus não foi recuperado naquele indivíduo. Nesta matriz o 0 é, de longe, o valor mais comum.
+#' Cada célula é o genótipo de um indivíduo num SNP, escrito como o número de cópias do alelo alternativo. Como organismo diploide, cada indivíduo tem duas cópias do genoma, então só há três possibilidades: 0 (nenhuma cópia: as duas são do alelo de referência), 1 (heterozigoto, uma cópia de cada alelo) e 2 (as duas cópias com o alelo alternativo). O 9 não é genótipo: é o código de dado faltante, usado quando aquele locus não foi recuperado naquele indivíduo. Nesta matriz o 0 é, de longe, o valor mais comum.
 
 # Trocar o 9 por NA, que é como o R entende dado faltante. Assim as contas ignoram essas células em vez de tratá-las como o número 9.
 genotipes[genotipes == 9] <- NA
@@ -191,12 +201,26 @@ faltantes_snp <- colMeans(is.na(genotipes))
 
 summary(faltantes_snp)
 
-#+ fig.width=6, fig.height=4
-hist(faltantes_snp, breaks = 40, col = "grey60", border = "white", xlab = "Proporção de indivíduos sem o SNP", ylab = "Número de SNPs", main = "Dados faltantes por SNP")
+#+ fig.width=10, fig.height=4
+# Dois painéis lado a lado: à esquerda a contagem de SNPs como ela é, à direita a mesma contagem em escala logarítmica.
+par(mfrow = c(1, 2))
+
+histograma <- hist(faltantes_snp, breaks = 40, col = "grey60", border = "white", xlab = "Proporção de indivíduos sem o SNP", ylab = "Número de SNPs", main = "Dados faltantes por SNP")
 
 abline(v = 0.2, col = "red", lty = 2)
 
-#' Para ler este histograma: o eixo horizontal é a proporção de indivíduos em que o SNP falta, e a altura de cada barra é o número de SNPs naquela faixa. Quase todos os SNPs estão à esquerda, ou seja, faltam em poucos indivíduos. A linha vermelha marca 20%: os poucos SNPs à direita dela faltam em mais de um quinto dos indivíduos e serão retirados.
+# hist() devolve os limites e a contagem de cada faixa. Com eles redesenhamos as mesmas barras em escala logarítmica, em que as faixas com poucos SNPs também aparecem. Faixas sem nenhum SNP ficam sem barra.
+com_snps <- histograma$counts > 0
+
+plot(range(histograma$breaks), c(1, max(histograma$counts)), type = "n", log = "y", frame.plot = FALSE, xlab = "Proporção de indivíduos sem o SNP", ylab = "Número de SNPs (escala logarítmica)", main = "A mesma contagem em escala logarítmica")
+
+rect(histograma$breaks[-length(histograma$breaks)][com_snps], 0.5, histograma$breaks[-1][com_snps], histograma$counts[com_snps], col = "grey60", border = "white")
+
+abline(v = 0.2, col = "red", lty = 2)
+
+par(mfrow = c(1, 1))
+
+#' O eixo horizontal é a proporção de indivíduos em que o SNP falta, e a altura de cada barra é o número de SNPs naquela faixa. Quase todos os SNPs estão à esquerda, ou seja, faltam em poucos indivíduos. A linha vermelha marca 20% e os poucos SNPs à direita dela faltam em mais de um quinto dos indivíduos e serão retirados. No painel da direita a mesma contagem está em escala logarítmica, o que deixa visíveis as barras à direita da linha vermelha, pequenas demais para aparecer no painel da esquerda.
 
 # Posição dos SNPs presentes em pelo menos 80% dos indivíduos (até 20% de dados faltantes).
 SNP_to_keep <- which(faltantes_snp <= 0.2)
@@ -213,9 +237,9 @@ dim(genotipes_t)
 #'
 #' # Coordenadas dos indivíduos
 #'
-#' A tabela de coordenadas traz uma linha por indivíduo. As colunas `long_wgs` e `lat_wgs` estão em graus. As colunas `long` e `lat` estão em metros, na projeção de área igual de Behrmann, usada nos rasters do estudo. A coluna `loc_id` identifica a localidade: é a célula do raster climático em que o indivíduo caiu, de modo que indivíduos coletados perto uns dos outros recebem o mesmo `loc_id`.
+#' A tabela de coordenadas traz uma linha por indivíduo. As colunas `long_wgs` e `lat_wgs` estão em graus. As colunas `long` e `lat` estão em metros, na projeção de área igual de Behrmann, usada nos rasters do estudo. A coluna `loc_id` identifica a localidade, sendo a célula do raster climático em que o indivíduo caiu, de modo que indivíduos coletados perto uns dos outros recebem o mesmo `loc_id`.
 #'
-#' A coluna `Sample_ID_full` é a que liga as duas tabelas. Os nomes que aparecem nas linhas da matriz de genótipos (Ken_120, Ken_121...) são os nomes que as amostras receberam na montagem do iPyrad, e a tabela de coordenadas precisa ter uma coluna com exatamente os mesmos nomes. Com os seus dados, é essa correspondência que você precisa garantir: sem ela não há como saber de onde veio cada genótipo.
+#' A coluna `Sample_ID_full` é a que liga as duas tabelas. Os nomes que aparecem nas linhas da matriz de genótipos (Ken_120, Ken_121...) são os nomes que as amostras receberam na montagem do iPyrad, e a tabela de coordenadas precisa ter uma coluna com exatamente os mesmos nomes. Com os seus dados, é essa correspondência que você precisa garantir para saber de onde veio cada genótipo.
 
 kentropyx_RAD_coor <- read.csv(file.path("dados", "kentropyx", "coordinates.csv"))
 
@@ -224,7 +248,7 @@ str(kentropyx_RAD_coor)
 # As colunas que vamos usar.
 head(kentropyx_RAD_coor[, c("Sample_ID_full", "long_wgs", "lat_wgs", "loc_id")])
 
-#' A ordem das linhas desta tabela não é a mesma da matriz de genótipos. Esse é o erro mais fácil de cometer e o mais difícil de perceber depois, porque nada dá mensagem de erro: o mapa simplesmente sai com os genótipos nos lugares errados. Por isso reordenamos e conferimos.
+#' A ordem das linhas desta tabela não é a mesma da matriz de genótipos. Esse é o erro mais fácil de cometer e o mais difícil de perceber depois, porque nada dá mensagem de erro e o mapa simplesmente sai com os genótipos nos lugares errados. Por isso reordenamos e conferimos.
 
 # Os cinco primeiros nomes em cada objeto: ordens diferentes.
 head(rownames(genotipes_t), 5)
@@ -252,15 +276,15 @@ points(kentropyx_RAD_coor$long_wgs, kentropyx_RAD_coor$lat_wgs, pch = 21, bg = "
 
 #' # Estrutura genética com o sNMF
 #'
-#' O sNMF ([Frichot et al. 2014](https://doi.org/10.1534/genetics.113.160572)), do pacote LEA ([Frichot & François 2015](https://doi.org/10.1111/2041-210X.12382)), supõe que o genoma de cada indivíduo é uma mistura de *K* populações ancestrais e estima, para cada indivíduo, a proporção que vem de cada uma: os coeficientes de ancestralidade. A ideia é a mesma do STRUCTURE e do ADMIXTURE, mas o cálculo é muito mais rápido e não exige equilíbrio de Hardy-Weinberg.
+#' O sNMF ([Frichot et al. 2014](https://doi.org/10.1534/genetics.113.160572)), do pacote LEA ([Frichot & François 2015](https://doi.org/10.1111/2041-210X.12382)), parte da premissa de que o genoma de cada indivíduo é uma mistura de *K* populações ancestrais e estima, para cada indivíduo, a proporção que vem de cada uma, ou seja, os coeficientes de ancestralidade. A ideia é a mesma do STRUCTURE e do ADMIXTURE, mas o cálculo é muito mais rápido e não exige equilíbrio de Hardy-Weinberg.
 #'
-#' Não sabemos de antemão quantas populações ancestrais existem, então rodamos para vários valores de *K*. Para comparar, o sNMF esconde uma parte dos genótipos, ajusta o modelo sem eles e mede o quanto erra ao prevê-los: é a entropia cruzada. Quanto menor, melhor. Como cada rodada parte de um ponto inicial sorteado, repetimos várias vezes para cada *K*.
+#' Não sabemos de antemão quantas populações ancestrais existem, então rodamos para vários valores de *K*. Para comparar, o sNMF esconde uma parte dos genótipos, ajusta o modelo sem eles e mede o quanto erra ao prevê-los (entropia cruzada). Quanto menor o valor de entropia cruzada, melhor. Como cada rodada parte de um ponto inicial sorteado, repetimos várias vezes para cada *K*.
 #'
 #' ::: {.alternativa}
 #' **Alternativa.** O sNMF não usa a posição geográfica dos indivíduos. O TESS3 e o conStruct incluem o espaço no modelo: [estrutura genética com modelos espaciais](alt_estrutura_espacial.html).
 #' :::
 #'
-#' O LEA não trabalha com objetos do R: ele lê os dados de um arquivo e grava os resultados em outros arquivos. O formato que ele usa aqui, chamado `.lfmm`, é a mesma matriz de genótipos em texto simples, com os indivíduos nas linhas, os SNPs nas colunas e 9 no lugar dos dados faltantes. O nome vem de um método do mesmo pacote que usa esse formato e que aparece no próximo roteiro.
+#' O LEA não trabalha com objetos do R. Os dados são lidos de um arquivo e os resultados são gravados em outros arquivos. O formato usado pelo pacote, chamado `.lfmm`, é a mesma matriz de genótipos em texto simples, com os indivíduos nas linhas, os SNPs nas colunas e 9 no lugar dos dados faltantes. O nome vem de um método do mesmo pacote que usa esse formato e que aparece no próximo roteiro.
 
 # Cópia da matriz com 9 no lugar de NA, que é o código de dado faltante do LEA.
 genotipes_lea <- genotipes_t
@@ -291,13 +315,15 @@ if (file.exists(arquivo_projeto)) {
   project.snmf <- snmf(arquivo_lfmm, K = 1:10, entropy = TRUE, repetitions = n_rep, project = "new", CPU = n_cpu, seed = 2024)
 }
 
-#' Na chamada do `snmf()`, `K = 1:10` pede todos os valores de *K* de 1 a 10, `entropy = TRUE` pede o cálculo da entropia cruzada e `repetitions` é o número de rodadas para cada *K*. Os demais parâmetros ficaram no valor padrão, inclusive o alfa (`alpha = 10`), que controla o quanto o modelo é regularizado.
+#' Na chamada do `snmf()`, o argumento `K = 1:10` pede todos os valores de *K* de 1 a 10, `entropy = TRUE` pede o cálculo da entropia cruzada e `repetitions` é o número de rodadas para cada *K*. Os demais parâmetros ficaram no valor padrão, inclusive o alfa (`alpha = 10`), que controla o quanto o modelo é regularizado.
 #'
 #' ::: {.alternativa}
 #' **Alternativa.** O alfa pode mudar o resultado, principalmente com poucos indivíduos ou poucos SNPs, e vale testar mais de um valor (por exemplo 1, 10, 100 e 1000) e comparar as curvas de entropia cruzada: [o parâmetro alfa do sNMF](alt_snmf_alfa.html).
 #' :::
 #'
 #' ## Quantos grupos?
+#'
+#' Para escolher o número de grupos, começamos olhando a entropia cruzada de cada valor de *K*.
 
 #+ fig.width=6, fig.height=4.2
 # O gráfico que o próprio LEA faz: a entropia cruzada de cada K.
@@ -330,7 +356,7 @@ ggplot(entropia, aes(x = K, y = entropia)) +
   labs(x = "Número de grupos (K)", y = "Entropia cruzada", title = "Entropia cruzada do sNMF", caption = "Pontos claros: cada repetição. Linha escura: média. Tracejado: K escolhido.") +
   theme_classic()
 
-#' A curva cai depressa até *K* = 4 e fica quase plana entre 5 e 7. A média mais baixa é a de *K* = 6, mas repare nos pontos claros: as repetições de 5, 6 e 7 se sobrepõem, e a diferença entre as médias está na terceira casa decimal. O número não decide sozinho. No artigo ficamos com *K* = 6, o valor de menor entropia e o que separa grupos com sentido geográfico (os interflúvios da Amazônia e a Mata Atlântica).
+#' A curva cai depressa até *K* = 4 e fica quase plana entre 5 e 7. A média mais baixa é a de *K* = 6, mas repare nos pontos claros: as repetições de 5, 6 e 7 se sobrepõem, e a diferença entre as médias está na terceira casa decimal. No artigo ficamos com *K* = 6, o valor de menor entropia e o que separa grupos com sentido geográfico (os interflúvios da Amazônia e a Mata Atlântica).
 
 bestK <- 6
 
@@ -343,6 +369,8 @@ bestrun <- which.min(ce)
 bestrun
 
 #' ## Coeficientes de ancestralidade
+#'
+#' Com o *K* escolhido, extraímos os coeficientes de ancestralidade de cada indivíduo.
 
 # Matriz Q da melhor repetição de K = 6.
 qmatrix <- as.data.frame(Q(project.snmf, K = bestK, run = bestrun))
@@ -353,7 +381,7 @@ rownames(qmatrix) <- rownames(genotipes_t)
 
 head(round(qmatrix, 3))
 
-#' Esta é a matriz Q, o resultado principal do sNMF. Cada linha é um indivíduo e cada coluna é um dos seis grupos. O valor é a proporção do genoma do indivíduo que o modelo atribui àquele grupo, por isso cada linha soma 1. Um indivíduo com 1 numa coluna e 0 nas outras pertence inteiro a um grupo; um com valores divididos entre colunas tem ancestralidade misturada.
+#' Esta é a matriz Q, o resultado principal do sNMF. Cada linha é um indivíduo e cada coluna é um dos seis grupos. O valor é a proporção do genoma do indivíduo que o modelo atribui àquele grupo, por isso cada linha soma 1. Um indivíduo com 1 numa coluna e 0 nas outras pertence inteiro a um grupo. Já um indivíduo com valores divididos entre colunas tem ancestralidade misturada.
 #'
 #' O sNMF numera os grupos em ordem arbitrária: o "cluster1" de uma rodada pode ser o "cluster4" de outra. Para as cores terem sempre o mesmo significado, definimos a cor e o nome de cada grupo pela sua posição no mapa, seguindo a Figura 2 do artigo.
 
@@ -411,7 +439,7 @@ axis(1, at = 1:length(bp$order), labels = indi[bp$order], las = 3, cex.axis = 0.
 # Dois indivíduos como exemplo: o 91 e o 86.
 round(qmatrix[c("Ken_91", "Ken_86"), ], 2)
 
-#' O indivíduo 91 tem praticamente todo o genoma atribuído a um único grupo: a barra dele é de uma cor só. O 86 divide o genoma entre vários grupos e aparece como uma barra de várias cores. Indivíduos assim costumam aparecer onde grupos vizinhos se encontram e trocam genes.
+#' O indivíduo 91 tem praticamente todo o genoma atribuído a um único grupo: a barra dele é de uma cor só. O 86 divide o genoma entre vários grupos e aparece como uma barra de várias cores. Indivíduos assim costumam aparecer onde grupos vizinhos se encontram e trocam genes, mas existem outras possibilidades para a existência desse padrão.
 
 write.csv(qmatrix, file.path(out_dir, "qmatrix_Ken_calcarata.csv"))
 
@@ -419,7 +447,7 @@ cat("Salvo em: ", file.path(out_dir, "qmatrix_Ken_calcarata.csv"), "\n", sep = "
 
 #' # A estrutura genética no mapa
 #'
-#' No mapa, cada localidade vira um gráfico de pizza com a ancestralidade média dos indivíduos coletados ali. Em várias localidades há mais de um indivíduo, então precisamos de duas tabelas com uma linha por localidade: a ancestralidade média e a coordenada.
+#' No mapa, cada localidade vira um gráfico de pizza. Em várias localidades há mais de um indivíduo, então podemos juntar os indivíduos de uma mesma localidade e mostrar a ancestralidade média.
 
 # aggregate() junta as linhas com o mesmo loc_id e aplica uma função a cada grupo de linhas. Aqui, a média da matriz Q por localidade.
 qmatrix_pop <- aggregate(qmatrix, by = list(loc_id = kentropyx_RAD_coor$loc_id), FUN = mean)
@@ -438,6 +466,8 @@ head(pizzas)
 
 # Uma linha por localidade.
 nrow(pizzas)
+
+#' O fundo do mapa é feito de camadas de dados espaciais, que são arquivos com polígonos ou linhas e as suas coordenadas. Aqui usamos três camadas públicas, já recortadas para a área de estudo e gravadas na pasta `dados/mapa_base/`. Os contornos dos países e os rios vêm do Natural Earth, e as formações vegetais vêm do mapa de ecorregiões do mundo ([Dinerstein et al. 2017](https://doi.org/10.1093/biosci/bix014)). A página [um mapa mais elaborado](alt_mapa_base.html) mostra como baixar e preparar essas camadas.
 
 # Camadas de fundo do mapa: formações vegetais e rios.
 formacoes <- st_read(file.path("dados", "mapa_base", "formacoes.gpkg"), quiet = TRUE)
@@ -476,9 +506,9 @@ ggsave(file.path(out_dir, "mapa_pizzas_K6.png"), mapa_pizzas, width = 9, height 
 
 cat("Salvo em: ", file.path(out_dir, "mapa_pizzas_K6.png"), "\n", sep = "")
 
-#' Cada pizza é uma localidade, e as fatias mostram a ancestralidade média dos indivíduos coletados ali. O mapa mostra o que as barras não mostravam: onde cada grupo está. Os grupos acompanham os grandes rios da Amazônia. Há um grupo ao norte do rio Amazonas (cinza) e, ao sul dele, uma sequência de oeste para leste que segue os interflúvios: entre o Madeira e o Tapajós (verde), entre o Tapajós e o Xingu (laranja), na região do Tocantins e do Araguaia (vermelho) e a leste do Tocantins (azul). O grupo da Mata Atlântica (roxo) está isolado dos demais pela diagonal de formações abertas, a faixa amarela do mapa.
+#' No caso, cada pizza é uma localidade, e as fatias mostram a ancestralidade média dos indivíduos coletados ali. Os grupos acompanham os grandes rios da Amazônia. Há um grupo ao norte do rio Amazonas (cinza) e, ao sul dele, uma sequência de oeste para leste que segue os interflúvios: entre o Madeira e o Tapajós (verde), entre o Tapajós e o Xingu (laranja), na região do Tocantins e do Araguaia (vermelho) e a leste do Tocantins (azul). O grupo da Mata Atlântica (roxo) está isolado dos demais pela diagonal de formações abertas, a faixa amarela do mapa.
 #'
-#' A maioria das pizzas tem mais de uma cor. Essa mistura é mais forte onde grupos vizinhos se encontram, principalmente no leste da Amazônia, e indica que os rios e as formações abertas reduzem a troca de genes entre os grupos, mas não a impedem.
+#' A mistura ocorre principalmente no leste da Amazônia e pode indicar que, apesar de os rios e as formações abertas reduzirem a troca de genes entre os grupos, eles não a impedem.
 #'
 #' ## O mesmo resultado, por indivíduo
 #'
@@ -494,7 +524,7 @@ cat("Salvo em: ", file.path(out_dir, "mapa_pizzas_K6.png"), "\n", sep = "")
 #'
 #' # Outra forma de ver a estrutura: PCA
 #'
-#' O sNMF parte de um modelo (populações ancestrais que se misturam). A análise de componentes principais (PCA) não supõe modelo nenhum: só procura os eixos em que os indivíduos mais diferem. Quando os dois métodos contam a mesma história, ganhamos confiança no resultado. A PCA também mostra uma coisa que as barras não mostram: quais grupos são mais parecidos entre si.
+#' O sNMF parte de um modelo (populações ancestrais que se misturam). A análise de componentes principais (PCA) não supõe modelo nenhum e só indica os eixos em que os indivíduos mais diferem. Quando os dois métodos contam a mesma história, ganhamos confiança no resultado. A PCA também mostra uma coisa que as barras não mostram, que é quais grupos são mais parecidos entre si (essa inferência de proximidade deve ser olhada com cuidado, e existem métodos mais adequados para isso se essa for a questão principal).
 
 # A PCA não aceita dados faltantes. Para esta figura exploratória, cada dado faltante recebe a média daquele SNP entre os indivíduos.
 genotipes_pca <- genotipes_t
@@ -541,7 +571,7 @@ legend("topright", inset = c(-0.48, 0), legend = nomes_grupos, pt.bg = my.colors
 # Voltar as margens do gráfico ao padrão.
 par(mar = c(5, 4, 4, 2) + 0.1, xpd = FALSE)
 
-#' Cada ponto é um indivíduo, com a cor do grupo em que o sNMF lhe deu a maior ancestralidade. O primeiro eixo ordena os indivíduos de oeste para leste e o segundo separa os do norte do Amazonas. Os indivíduos da Mata Atlântica ficam junto dos do leste da Amazônia: nesses dois eixos eles quase não se distinguem, o que as barras de ancestralidade não deixavam ver.
+#' Cada ponto é um indivíduo, com a cor do grupo em que o sNMF lhe deu a maior ancestralidade. O primeiro eixo ordena os indivíduos de oeste para leste e o segundo separa os do norte do Amazonas, como mostra o mapa logo abaixo, em que os valores de cada eixo aparecem no lugar de coleta de cada indivíduo. Os indivíduos da Mata Atlântica ficam junto dos do leste da Amazônia: nesses dois eixos eles quase não se distinguem, o que as barras de ancestralidade não deixavam ver.
 
 # Os mesmos eixos no mapa. scale() padroniza os valores de cada eixo (média 0, desvio 1), para os dois painéis usarem a mesma escala de cor.
 pcs_mapa <- rbind(data.frame(pcs[, c("long_wgs", "lat_wgs")], eixo = "PC1", score = as.numeric(scale(pcs$PC1))), data.frame(pcs[, c("long_wgs", "lat_wgs")], eixo = "PC2", score = as.numeric(scale(pcs$PC2))))
@@ -559,9 +589,11 @@ ggplot() +
   theme_classic() +
   theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5))
 
-#' Cada ponto é um indivíduo no lugar onde foi coletado, e a cor é o valor dele no eixo. Os eixos da PCA, que não sabem nada de geografia, desenham no mapa o mesmo padrão dos grupos do sNMF.
+#' Cada ponto é um indivíduo no lugar onde foi coletado, e a cor é o valor dele no eixo. Os eixos da PCA não foram estimados a partir de nada de geografia, mas, mesmo assim, boa parte do padrão dos grupos do sNMF é recuperada no mapa.
 #'
 #' # O que foi gravado e o que vem depois
+#'
+#' Para terminar, gravamos os objetos que os próximos roteiros vão usar.
 
 # A matriz de genótipos filtrada, com os nomes dos indivíduos e dos loci, fica gravada para o próximo roteiro.
 saveRDS(genotipes_t, file.path(out_dir, "genotipes_t.rds"))
@@ -570,4 +602,4 @@ cat("Salvo em: ", file.path(out_dir, "genotipes_t.rds"), "\n", sep = "")
 
 list.files(out_dir, pattern = "csv$|png$|lfmm$|snmfProject$|rds$")
 
-#' O próximo roteiro procura os SNPs associados ao clima, com dois métodos: a análise de redundância (RDA) e os modelos mistos de fatores latentes (LFMM). Os dois precisam do que fizemos aqui. O LFMM pede o número de fatores latentes, que vem do *K* do sNMF. A RDA parcial pede covariáveis que representem a estrutura neutra, que vêm dos primeiros eixos de uma PCA. É por isso que a estrutura genética vem primeiro.
+#' O próximo roteiro procura os SNPs associados ao clima, com dois métodos: a análise de redundância (RDA) e os modelos mistos de fatores latentes (LFMM). Os dois precisam do que fizemos aqui. O LFMM pede o número de fatores latentes, que vem do *K* do sNMF. A RDA parcial pede covariáveis que representem a estrutura neutra, que vêm dos primeiros eixos de uma PCA.

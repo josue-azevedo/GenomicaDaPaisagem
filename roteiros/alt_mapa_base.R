@@ -12,6 +12,10 @@
 #'     css: estilo.css
 #' ---
 #'
+#' ::: {.em-construcao}
+#' **Página em revisão.** O texto desta página ainda precisa ser conferido por completo pelo autor.
+#' :::
+#'
 #' # Introdução
 #'
 #' No [roteiro 1](01_estrutura_genetica.html), o mapa da estrutura genética usa poucas camadas, para o código caber no texto. Esta página mostra duas coisas: como baixar e preparar as camadas de fundo usadas em todos os mapas do tutorial, e como montar uma versão mais trabalhada do mesmo mapa, com relevo, biomas, estados e uma pizza por indivíduo.
@@ -28,12 +32,16 @@ library(ggplot2)      # figuras
 library(scatterpie)   # gráficos de pizza sobre mapas
 library(ggspatial)    # barra de escala e seta de norte
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+#+ eval=FALSE
+# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Troque pelo caminho dela no seu computador.
+base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
+# No Mac e no Linux o caminho tem esta forma:
+# base_dir <- "/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
 setwd(base_dir)
+
+#+ eval=TRUE
 
 # Pasta das camadas de fundo e pasta dos arquivos brutos baixados (que são grandes e podem ser apagados depois).
 pasta_mapa <- file.path("dados", "mapa_base")

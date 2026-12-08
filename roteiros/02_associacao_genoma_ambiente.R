@@ -12,22 +12,26 @@
 #'     css: estilo.css
 #' ---
 #'
+#' ::: {.em-construcao}
+#' **Roteiro em revisão.** O código roda do início ao fim, mas o texto e as escolhas ainda estão sendo conferidos.
+#' :::
+#'
 #' # Introdução
 #'
-#' No [roteiro 1](01_estrutura_genetica.html) descrevemos a estrutura genética da espécie. Agora procuramos os SNPs cuja frequência acompanha o clima: onde é mais quente ou mais sazonal, um alelo é mais comum; onde é mais ameno, o outro. Esse padrão é o que se espera de um trecho do genoma sob seleção pelo clima, e as análises que o procuram são chamadas de associação genoma-ambiente (GEA, de *genome-environment association*; [Rellstab et al. 2015](https://doi.org/10.1111/mec.13322)).
+#' No [roteiro 1](01_estrutura_genetica.html) descrevemos a estrutura genética da espécie. Agora procuramos os SNPs cuja frequência alélica acompanha o clima, por exemplo: onde é mais quente ou mais sazonal, um alelo é mais comum e, onde é mais ameno, o outro. Esse padrão é o que se espera de um trecho do genoma sob seleção pelo clima, e as análises que o procuram são chamadas de associação genoma-ambiente (GEA, de *genome-environment association*; [Rellstab et al. 2015](https://doi.org/10.1111/mec.13322)). Essas análises são capazes de detectar a correlação das frequências alélicas com o ambiente, mas não conseguem dizer se o processo que levou a esse padrão foi, de fato, a seleção natural. Por isso é sempre útil pensar também nas explicações alternativas.
 #'
 #' ![](figuras/fluxo_geral_2.svg)
 #'
-#' O problema central é que a estrutura genética neutra também produz esse padrão. Se dois grupos genéticos vivem em climas diferentes, milhares de SNPs que diferem entre eles por acaso vão parecer associados ao clima. Por isso os dois métodos que usamos descontam a estrutura neutra antes de olhar para o clima, cada um a seu modo:
+#' A estrutura genética neutra também pode produzir esse padrão. Se dois grupos genéticos vivem em climas diferentes, milhares de SNPs que diferem entre eles por acaso vão parecer associados ao clima. Por isso os dois métodos que usamos neste tutorial descontam a estrutura neutra antes de associar com o clima, cada um a seu modo:
 #'
-#' - A **análise de redundância** (RDA; [Capblancq & Forester 2021](https://doi.org/10.1111/2041-210X.13722)) olha todos os SNPs e todas as variáveis climáticas ao mesmo tempo. A estrutura neutra entra como covariável, representada pelos primeiros eixos de uma PCA dos genótipos.
+#' - A **análise de redundância** (RDA; [Capblancq & Forester 2021](https://doi.org/10.1111/2041-210X.13722)) analisa todos os SNPs e todas as variáveis climáticas ao mesmo tempo. A estrutura neutra entra como covariável, representada pelos primeiros eixos de uma PCA dos genótipos.
 #' - Os **modelos mistos de fatores latentes** (LFMM; [Caye et al. 2019](https://doi.org/10.1093/molbev/msz008)) testam um SNP de cada vez contra uma variável ambiental. A estrutura neutra entra como fatores latentes, em número igual ao *K* do sNMF.
 #'
-#' Cada método tem os seus falsos positivos. Seguindo o artigo, ficamos só com os SNPs apontados pelos dois ([Forester et al. 2018](https://doi.org/10.1111/mec.14584)).
+#' Ambos os métodos podem produzir uma grande quantidade de falsos positivos. Seguindo o artigo, para tentar minimizar os falsos positivos únicos de cada abordagem, ficamos só com os SNPs apontados pelos dois ([Forester et al. 2018](https://doi.org/10.1111/mec.14584)).
 #'
 #' Boa parte deste roteiro segue o tutorial de RDA para genômica da paisagem de [Capblancq & Forester (2021)](https://doi.org/10.1111/2041-210X.13722), cujo código está em [github.com/Capblancq/RDA-landscape-genomics](https://github.com/Capblancq/RDA-landscape-genomics). Vêm de lá a sequência das análises, a função `rdadapt` e os nomes de vários objetos (`AllFreq`, `Env`, `Variables`, `RDA_env`, `scale_env`), que mantivemos iguais para facilitar a comparação.
 #'
-#' As análises são feitas por localidade, não por indivíduo. Dois indivíduos coletados no mesmo lugar vivem sob o mesmo clima, então não são duas observações independentes da relação entre genótipo e ambiente. A unidade passa a ser a população, que aqui é o mesmo que a localidade do roteiro 1: os indivíduos de uma mesma célula do raster climático, resumidos pela frequência de cada alelo.
+#' As análises são feitas por localidade, não por indivíduo, apesar de ser possível fazer essas análises por indivíduo. Como indivíduos coletados no mesmo lugar vivem sob o mesmo clima, não são duas observações independentes da relação entre genótipo e ambiente. A unidade passa a ser a população, delimitada como cada localidade do roteiro 1, ou seja, neste caso, os indivíduos de uma mesma célula do raster climático, resumidos pela frequência de cada alelo.
 #'
 #' # Antes de começar
 #'
@@ -42,12 +46,16 @@ library(robust)    # distância de Mahalanobis robusta
 library(qvalue)    # correção para testes múltiplos
 library(ggplot2)   # figuras
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+#+ eval=FALSE
+# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Troque pelo caminho dela no seu computador.
+base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
+# No Mac e no Linux o caminho tem esta forma:
+# base_dir <- "/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
 setwd(base_dir)
+
+#+ eval=TRUE
 
 # Pasta de resultados do roteiro 1 (de onde lemos) e deste roteiro (onde gravamos).
 dir_roteiro1 <- file.path("outputs", "01_estrutura_genetica")
@@ -59,6 +67,8 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 cat("Tudo o que este roteiro gravar fica em: ", out_dir, "\n", sep = "")
 
 #' # O que vem do roteiro 1
+#'
+#' Começamos lendo o que o roteiro 1 produziu, que é a matriz de SNPs filtrados, com os indivíduos nas linhas, os SNPs nas colunas e NA nos dados faltantes, o resultado do sNMF e a tabela de coordenadas dos indivíduos.
 
 # Matriz de genótipos filtrada: indivíduos nas linhas, SNPs nas colunas, NA nos dados faltantes.
 genotipes_t <- readRDS(file.path(dir_roteiro1, "genotipes_t.rds"))
@@ -85,9 +95,9 @@ kentropyx_RAD_coor <- kentropyx_RAD_coor[match(rownames(genotipes_t), kentropyx_
 # Tem que dar TRUE.
 all(kentropyx_RAD_coor$Sample_ID_full == rownames(genotipes_t))
 
-#' # Preencher os dados faltantes
+#' # Preencher os dados faltantes: imputação de dados {#preencher-os-dados-faltantes}
 #'
-#' A RDA e o LFMM não aceitam dados faltantes, então é preciso preencher (imputar) as células vazias da matriz. A saída mais simples seria dar a cada célula vazia o genótipo mais comum daquele SNP na espécie inteira. Aqui usamos o que o sNMF aprendeu: o genótipo mais provável dadas as proporções de ancestralidade daquele indivíduo. Assim um indivíduo do grupo da Mata Atlântica recebe o genótipo típico da Mata Atlântica, e não o da Amazônia.
+#' A RDA e o LFMM não aceitam dados faltantes, então é preciso preencher (imputar) as células vazias da matriz (indivíduos sem informação para determinado SNP). A saída mais simples seria dar a cada célula vazia o genótipo mais comum daquele SNP na espécie inteira. Alternativamente, e de forma possivelmente mais sofisticada, aqui usamos o que o sNMF inferiu, ou seja, o genótipo mais provável dadas as proporções de ancestralidade daquele indivíduo. Assim um indivíduo do grupo da Mata Atlântica recebe o genótipo típico da Mata Atlântica, e não o da Amazônia.
 
 # O LEA grava a matriz imputada ao lado do arquivo de entrada. Para ela ficar na pasta deste roteiro, copiamos o arquivo .lfmm para cá.
 arquivo_lfmm <- file.path(out_dir, "Ken_calcarata_genotypes.lfmm")
@@ -115,11 +125,11 @@ sum(genotipes_imp == 9)
 
 #' Onde havia genótipo observado nada mudou; só as células com NA receberam um valor. Como o filtro do roteiro 1 deixou no máximo 20% de dados faltantes por SNP, a maior parte da matriz continua sendo dado observado.
 #'
-#' Os valores imputados dependem da rodada do sNMF. Se você rodar o roteiro 1 de novo, com outro número de repetições ou em outro computador, alguns genótipos imputados mudam, e com eles mudam um pouco os números daqui em diante: quantos SNPs passam nos filtros e quantos são apontados como candidatos. O padrão geral não muda.
+#' Os valores imputados dependem da rodada do sNMF. Se você rodar o roteiro 1 de novo, com outro número de repetições ou em outro computador, alguns genótipos imputados mudam, e com eles mudam um pouco os números daqui em diante: quantos SNPs passam nos filtros e quantos são apontados como candidatos. Em geral, o padrão não muda se os dados forem robustos.
 #'
 #' # Das amostras às populações
 #'
-#' Cada população é o conjunto dos indivíduos de uma mesma célula do raster climático (coluna `loc_id`). Para cada população calculamos a frequência do alelo alternativo em cada SNP.
+#' Cada população (localidade) é o conjunto dos indivíduos de uma mesma célula do raster climático (coluna `loc_id`). Essa grade de células é a mesma dos rasters de clima que aparecem mais adiante neste roteiro. Para cada população (localidade) calculamos a frequência do alelo alternativo em cada SNP.
 
 loc_id <- kentropyx_RAD_coor$loc_id
 
@@ -142,11 +152,11 @@ AllFreq[1:6, 1:6]
 
 dim(AllFreq)
 
-#' A tabela agora tem uma linha por população e os valores são frequências: 0 quer dizer que ninguém ali tem o alelo, 1 que todos têm as duas cópias. Muitas populações têm um indivíduo só, e nelas a frequência só pode ser 0, 0,5 ou 1. É uma estimativa grosseira, e é uma limitação real deste conjunto de dados.
+#' A tabela agora tem uma linha por população (localidade) e os valores são frequências: 0 quer dizer que ninguém ali tem o alelo, 1 que todos têm as duas cópias. Muitas populações (localidades) têm um indivíduo só, e nelas a frequência só pode ser 0, 0,5 ou 1. É uma estimativa grosseira, e é uma limitação real, porém comum deste tipo de conjunto de dados.
 #'
 #' ## Filtro de frequência entre populações
 #'
-#' Um alelo quase ausente ou quase fixado em todas as populações não tem variação que possa ser associada ao ambiente. Tiramos os SNPs cuja frequência média entre populações é de até 0,05 ou de pelo menos 0,95.
+#' Um alelo quase ausente ou quase fixado em todas as populações (localidades) não tem variação que possa ser associada ao ambiente. Tiramos os SNPs cuja frequência média entre populações (localidades) é de até 0,05 ou de pelo menos 0,95 (similar ao que foi feito com o MAF).
 
 freq_mean <- colMeans(AllFreq)
 
@@ -167,7 +177,7 @@ dim(AllFreq)
 # Os três tamanhos da tabela de SNPs ao longo do caminho.
 data.frame(etapa = c("Matriz do VCFtools", "Até 20% de dados faltantes por SNP (roteiro 1)", "Frequência média entre populações de 0,05 a 0,95"), SNPs = c(33409, ncol(genotipes_t), ncol(AllFreq)))
 
-#' Ficamos com `r nrow(AllFreq)` populações e `r format(ncol(AllFreq), big.mark = ".", decimal.mark = ",")` SNPs. O artigo chegou a 30.589 por este mesmo caminho. O número pode diferir em algumas unidades porque a imputação depende da rodada do sNMF.
+#' Ficamos com `r nrow(AllFreq)` populações (localidades) e `r format(ncol(AllFreq), big.mark = ".", decimal.mark = ",")` SNPs. O artigo chegou a 30.589 por este mesmo caminho. O número pode diferir em algumas unidades porque a imputação depende da rodada do sNMF.
 
 # Coordenadas das populações: a média das coordenadas dos indivíduos de cada uma, em metros (long, lat) e em graus (long_wgs, lat_wgs).
 Coordinates <- aggregate(kentropyx_RAD_coor[, c("long", "lat", "long_wgs", "lat_wgs")], by = list(loc_id = loc_id), FUN = mean)
@@ -182,11 +192,11 @@ head(Coordinates)
 
 #' # O clima
 #'
-#' Um raster é um mapa em forma de grade: a área é dividida em células do mesmo tamanho e cada célula guarda um número, que aqui é o valor de uma variável climática naquele lugar. Um arquivo pode ter várias camadas, uma por variável.
+#' Um raster é um mapa em forma de grade: a área é dividida em células do mesmo tamanho e cada célula guarda um número, que aqui é o valor de uma variável climática naquele lugar (ou basicamente um arquivo de figura com valores que representam a variável de interesse). Um arquivo pode ter várias camadas, uma por variável.
 #'
 #' Os dados vêm do CHELSA ([Karger et al. 2017](https://doi.org/10.1038/sdata.2017.122)), que traz médias de clima para o mundo todo em células de cerca de 1 km, e do qual saem as 19 variáveis bioclimáticas: resumos anuais de temperatura e de chuva (médias, extremos, sazonalidade). A alternativa mais usada é o WorldClim ([Fick & Hijmans 2017](https://doi.org/10.1002/joc.5086)), com as mesmas 19 variáveis.
 #'
-#' Para o estudo, os rasters foram recortados para a área da espécie, passados para a projeção de Behrmann e agregados em células de cerca de 16,7 km de lado. A projeção de Behrmann é de área igual: todas as células cobrem a mesma área no terreno, o que não acontece com uma grade em graus. Em troca, as coordenadas ficam em metros, não em graus, e o desenho do mapa parece um pouco esticado para quem está acostumado com mapas em graus: os continentes ficam mais largos perto do equador e mais achatados longe dele. Essa é a grade que definiu as populações: cada `loc_id` é o número de uma célula deste raster. O arquivo pronto fica em `dados/clima/`.
+#' Para o estudo, os rasters foram recortados para a área de ocorrência da espécie, passados para a projeção de Behrmann e agregados em células de cerca de 16,7 km de lado. A projeção de Behrmann é de área igual: todas as células cobrem a mesma área no terreno, o que não acontece com uma grade em graus. As coordenadas ficam em metros ao invés de graus, e o desenho do mapa parece um pouco esticado ou comprimido para quem está acostumado com mapas em graus: os continentes ficam mais largos perto do equador e mais achatados longe dele. Como vimos acima, é esta a grade que definiu as populações (localidades), e cada `loc_id` é o número de uma célula deste raster. O arquivo pronto fica em `dados/clima/`.
 #'
 #' ::: {.alternativa}
 #' **Alternativa.** Como baixar os rasters do CHELSA ou do WorldClim, recortar, mudar a projeção e a resolução, para montar este arquivo com os seus dados: [preparar os rasters de clima](alt_rasters_clima.html).
@@ -211,6 +221,8 @@ plot(st_geometry(paises), border = "grey30", add = TRUE)
 
 points(Coordinates$long, Coordinates$lat, pch = 21, bg = "white", cex = 1.1)
 
+#' Para as próximas análises, extraímos o valor de cada variável climática no ponto de cada população (localidade). Os rasters inteiros continuam importantes, porque é com eles que mais adiante projetamos os resultados no espaço, inclusive para áreas sem dados genômicos.
+
 # Valor de cada variável em cada população. extract() lê o raster nos pontos dados.
 # Os pontos das populações, na mesma projeção do raster (coordenadas em metros).
 pontos <- vect(Coordinates, geom = c("long", "lat"), crs = crs(clima))
@@ -226,9 +238,9 @@ sum(is.na(Env_bruto))
 
 #' ## Quais variáveis usar
 #'
-#' Não dá para usar as 19 variáveis: várias medem quase a mesma coisa, e variáveis muito correlacionadas entre si deixam o modelo instável. A escolha tem uma parte biológica e uma parte estatística.
+#' Não é recomendável usar todas as 19 variáveis bioclimáticas, já que várias medem quase a mesma coisa, e variáveis muito correlacionadas entre si deixam o modelo instável. A escolha tem uma parte biológica e uma parte estatística.
 #'
-#' A parte biológica vem primeiro. Preferimos extremos e sazonalidade a médias anuais, porque são os extremos que mais se associam a extinções locais sob mudança do clima ([Román-Palacios & Wiens 2020](https://doi.org/10.1073/pnas.1913007117)). Por isso a temperatura média anual (bio_1) e a precipitação anual (bio_12) ficam de fora desde o início. Também só interessam variáveis que mudam de fato entre as populações: uma variável quase igual em todas elas não tem como explicar diferenças genéticas. Partimos de nove candidatas:
+#' Começando pela parte biológica, no nosso estudo escolhemos extremos e sazonalidade climática em vez de médias anuais, porque são os extremos que mais se associam a extinções locais sob mudança do clima ([Román-Palacios & Wiens 2020](https://doi.org/10.1073/pnas.1913007117)). Por isso a temperatura média anual (bio_1) e a precipitação anual (bio_12) ficam de fora desde o início. Também só interessam variáveis que mudam de fato entre as populações (localidades), já que uma variável quase igual em todas elas não tem como explicar diferenças genéticas (um adendo: a ausência de variação no gradiente ambiental atual não quer dizer que não possa haver variação genética associada ao clima derivada de climas passados). Partimos de nove variáveis bioclimáticas candidatas:
 #'
 #' | Variável | O que mede |
 #' |---|---|
@@ -250,7 +262,7 @@ round(apply(Env_bruto[, candidatas], 2, quantile, probs = c(0, 0.5, 1)), 1)
 # Correlação entre as candidatas, nas populações.
 round(cor(Env_bruto[, candidatas]), 2)
 
-#' Várias candidatas são muito correlacionadas (valores perto de 1 ou de -1), como as duas de temperatura média e as duas de precipitação da estação seca. É aí que entra a parte estatística: o fator de inflação da variância (VIF). O VIF de uma variável sai de uma regressão em que ela é prevista por todas as outras: VIF = 1 / (1 - R²). Se as outras a preveem bem, o R² é alto e o VIF dispara. O costume é aceitar valores abaixo de 5.
+#' Várias candidatas são muito correlacionadas (valores perto de 1 ou de -1), como as duas de temperatura média e as duas de precipitação da estação seca. É aí que entra a parte estatística da seleção de variáveis com o fator de inflação da variância (VIF). O VIF de uma variável sai de uma regressão em que ela é prevista por todas as outras: VIF = 1 / (1 - R²). Se as outras a preveem bem, o R² é alto e o VIF dispara. O padrão é aceitar valores abaixo de 5.
 
 # Função que calcula o VIF de cada coluna de uma tabela.
 calcular_vif <- function(tabela) {
@@ -282,9 +294,9 @@ restantes
 
 round(calcular_vif(Env_bruto[, restantes]), 1)
 
-#' Sobram `r length(restantes)` variáveis sem problema de colinearidade. O VIF diz quais variáveis não podem ficar juntas no modelo. Ele não diz quais escolher: essa parte é biológica.
+#' Sobram `r length(restantes)` variáveis sem problema de colinearidade. O VIF indica quais variáveis não deveriam ficar juntas no modelo, mas o recomendável é que a escolha final seja mais biológica, de acordo com o sistema de estudo.
 #'
-#' No artigo, a escolha seguiu três critérios. Ter pelo menos duas variáveis de temperatura e duas de precipitação. Deixar de fora as médias e os totais anuais, que escondem o que acontece ao longo do ano. E preferir extremos e sazonalidade, que são o que mais limita um lagarto. O resultado foram quatro variáveis: sazonalidade da temperatura (bio_4), temperatura máxima do mês mais quente (bio_5), sazonalidade da precipitação (bio_15) e precipitação do trimestre mais quente (bio_18). As quatro estão entre as que passaram no VIF, e é com elas que seguimos. Com 35 populações, um modelo com poucas variáveis também é mais seguro do que um com muitas.
+#' No artigo, a escolha seguiu três critérios adicionais. Ter pelo menos duas variáveis de temperatura e duas de precipitação. Deixar de fora as médias e os totais anuais, que escondem a variabilidade ao longo do ano. E selecionar extremos e sazonalidade, que são o que imaginamos que mais limita populações de lagartos, mas isso muito provavelmente também é verdade para vários outros organismos. Ao final mantivemos quatro variáveis: sazonalidade da temperatura (bio_4), temperatura máxima do mês mais quente (bio_5), sazonalidade da precipitação (bio_15) e precipitação do trimestre mais quente (bio_18). As quatro estão entre as que passaram no VIF, e é com elas que seguimos o tutorial. Com 35 populações (localidades), um modelo com poucas variáveis também é mais robusto estatisticamente do que um com muitas (muitas variáveis e poucos registros de distribuição geográfica podem inflar as estimativas). Antes de planejar um estudo de associação genoma-ambiente, tenha em mente que além dos dados genômicos de qualidade, a unidade fundamental das análises é o número de localidades distintas disponíveis ao longo de um gradiente ambiental bem representado.
 
 selected_bio_var <- c("bio_4", "bio_5", "bio_15", "bio_18")
 
@@ -298,7 +310,7 @@ plot(clima[[selected_bio_var]], axes = FALSE, fun = function() {
   points(Coordinates$long, Coordinates$lat, pch = 21, bg = "white", cex = 0.8)
 })
 
-#' Cada painel é uma variável e os pontos brancos são as populações. O que interessa é que as populações estejam espalhadas ao longo do gradiente de cada variável, e não amontoadas numa ponta só.
+#' Cada painel é uma variável e os pontos brancos são as populações (localidades). O que interessa é que as populações (localidades) estejam espalhadas ao longo do gradiente de cada variável, e não amontoadas numa ponta só.
 
 #+ fig.width=9, fig.height=3
 # A distribuição de cada variável nas populações.
@@ -310,7 +322,7 @@ for (v in selected_bio_var) {
 
 par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)
 
-#' As variáveis estão em unidades diferentes (graus, milímetros, índices). Antes da análise, colocamos todas na mesma escala: média 0 e desvio padrão 1.
+#' As variáveis estão em unidades diferentes (graus Celsius, milímetros, índices). Antes da análise, colocamos todas na mesma escala: média 0 e desvio padrão 1.
 
 Env <- scale(Env_bruto[, selected_bio_var], center = TRUE, scale = TRUE)
 
@@ -347,13 +359,13 @@ head(Variables)
 
 #' # RDA
 #'
-#' A análise de redundância funciona em dois passos. No primeiro, cada SNP entra numa regressão múltipla em que a frequência do alelo é explicada pelas variáveis climáticas. De cada regressão sai a parte da frequência que o clima consegue prever. No segundo passo, uma PCA resume essas partes previstas de todos os SNPs em poucos eixos (RDA1, RDA2...). Cada eixo é uma combinação das variáveis climáticas, e há no máximo tantos eixos quantas forem as variáveis. A vantagem sobre testar um SNP de cada vez é que a RDA enxerga grupos de SNPs que respondem juntos ao clima, mesmo que o sinal de cada um seja fraco ([Forester et al. 2018](https://doi.org/10.1111/mec.14584); [Capblancq & Forester 2021](https://doi.org/10.1111/2041-210X.13722)).
+#' A análise de redundância tem duas etapas. Na primeira, cada SNP entra em uma regressão múltipla em que a frequência do alelo é explicada pelas variáveis climáticas. Na segunda etapa, uma PCA resume os valores previstos por essas regressões para todos os SNPs em poucos eixos (RDA1, RDA2...). Cada eixo é uma combinação das variáveis climáticas, e há no máximo tantos eixos quantas forem as variáveis. A RDA assim consegue detectar grupos de SNPs que respondem juntos ao clima, mesmo que o sinal de cada um seja fraco ([Forester et al. 2018](https://doi.org/10.1111/mec.14584); [Capblancq & Forester 2021](https://doi.org/10.1111/2041-210X.13722)).
 #'
-#' Na RDA parcial, a variação que as covariáveis explicam é retirada antes do primeiro passo: é o que faz o termo `Condition()` na fórmula. Aqui as covariáveis são os três eixos da PCA, que representam a estrutura neutra. Outras escolhas são possíveis, como usar as coordenadas geográficas ou os coeficientes de ancestralidade do sNMF.
+#' Na RDA parcial, a variação que as covariáveis explicam é retirada antes do primeiro passo, como indicado pelo termo `Condition()` na fórmula. No nosso caso, as covariáveis são os três eixos da PCA, que representam a estrutura neutra. Outras escolhas são possíveis, como usar as coordenadas geográficas ou os coeficientes de ancestralidade do sNMF.
 #'
 #' ## O que o clima explica sozinho
 #'
-#' Antes do modelo final, duas perguntas ajudam a entender os dados. A primeira: das quatro variáveis, quais o próprio modelo escolheria? A seleção passo a passo começa de um modelo vazio e acrescenta uma variável de cada vez, enquanto a nova variável melhorar o modelo de forma significativa.
+#' Este passo não foi aplicado no nosso trabalho, mas existe a possibilidade de perguntar quais variáveis o próprio modelo escolheria por meio de uma seleção de modelos. Poderíamos, inclusive, adicionar todas as variáveis não altamente correlacionadas entre si, se não tivéssemos uma explicação biológica pré-definida para a seleção destas. A seleção passo a passo começa de um modelo vazio e acrescenta uma variável de cada vez, enquanto a nova variável melhorar o modelo de forma significativa.
 
 # Modelo vazio (sem nenhuma variável) e modelo cheio (com as quatro), sem descontar a estrutura neutra.
 RDA0 <- rda(AllFreq ~ 1, data = Variables)
@@ -368,11 +380,11 @@ mod <- ordiR2step(RDA0, RDAfull, Pin = 0.01, R2permutations = 1000, R2scope = TR
 
 mod$anova
 
-#' A tabela lista as variáveis que entraram, na ordem, e o R² ajustado acumulado; a última linha é o modelo com as quatro. Com esse limite rigoroso, nem todas entram, e uma variável com valor de p perto do limite pode entrar com uma semente e ficar de fora com outra. 
+#' A tabela lista as variáveis que entraram, na ordem, e o R² ajustado acumulado. A última linha é o modelo com as quatro. Com esse limite rigoroso, nem todas entram, e uma variável com valor de p perto do limite pode entrar em uma rodada e ficar de fora em outra.
 #'
-#' Esse teste não foi feito no artigo, e é preciso cuidado ao ler o resultado. Ele usa todos os SNPs, e a grande maioria deles é neutra. O que ele mostra é qual variável acompanha melhor a variação genética geral, que é dominada pela estrutura das populações. Ele não diz que só essa variável importa para a adaptação. Além disso, as quatro variáveis são correlacionadas entre si: depois que a primeira entra, as outras acrescentam pouco de novo, mesmo que cada uma, sozinha, também explique bastante. Por isso a escolha das quatro, feita por critério biológico, continua valendo, e o modelo final usa todas.
+#' É preciso cuidado ao ler o resultado. Ele usa todos os SNPs, e a grande maioria deles é neutra. O que ele mostra é qual variável acompanha melhor a variação genética geral, que sabemos ser dominada pela estrutura das populações (localidades). Esse teste também não diz que só essa variável importa para a adaptação. Por isso a escolha das quatro, feita por critério biológico, continua valendo, e o modelo final usa todas.
 #'
-#' A segunda pergunta: quanto da variação genética se deve ao clima, à estrutura neutra e à geografia? A partição da variância responde ajustando quatro modelos: um com tudo e um para cada componente, descontados os outros dois.
+#' Outra pergunta que podemos responder antes de realizar as análises dessa associação genoma-ambiente é o quanto da variação genética se deve ao clima, à estrutura neutra e à geografia. A partição da variância pode ser inferida ajustando quatro modelos, um com tudo e um para cada componente, descontados os outros dois.
 
 termos_clima <- paste(selected_bio_var, collapse = " + ")
 
@@ -394,9 +406,11 @@ particao$R2_ajustado <- round(particao$R2_ajustado, 3)
 
 particao
 
-#' O modelo completo explica cerca de `r round(100 * particao$R2_ajustado[1])`% da variação. A parte exclusiva da estrutura neutra é de longe a maior, e as partes exclusivas do clima e da geografia são pequenas. A soma das três partes exclusivas fica bem abaixo do total: o que falta é variação que dois ou três componentes explicam ao mesmo tempo, porque clima, geografia e estrutura genética andam juntos no espaço. É exatamente por isso que a busca por SNPs associados ao clima precisa descontar a estrutura neutra.
+#' O modelo completo explica cerca de `r round(100 * particao$R2_ajustado[1])`% da variação genética. A parte exclusiva da estrutura neutra é de longe a maior, e as partes exclusivas do clima e da geografia são pequenas. A soma das três partes exclusivas fica bem abaixo do total. Isso faz sentido, já que a variação que dois ou três componentes explicam ao mesmo tempo deve ser mais importante, porque clima, geografia e estrutura genética andam juntos no espaço. É exatamente por isso que a busca por SNPs associados ao clima precisa descontar a estrutura neutra e, dependendo, o isolamento por distância.
 #'
 #' ## O modelo final
+#'
+#' Agora ajustamos a RDA parcial que usamos para procurar os SNPs candidatos, com as quatro variáveis climáticas e descontando a estrutura neutra.
 
 # Fórmula do modelo: frequências explicadas pelas variáveis climáticas, descontados os três eixos da PCA.
 formula_rda <- as.formula(paste("AllFreq ~", paste(selected_bio_var, collapse = " + "), "+ Condition(PC1 + PC2 + PC3)"))
@@ -410,12 +424,14 @@ RDA_env
 # Quanto da variação genética o clima explica, já descontando a estrutura neutra.
 RsquareAdj(RDA_env)
 
-#' O R² ajustado é pequeno. Isso é o esperado: a maior parte do genoma não tem relação com o clima, e só uma fração pequena dos SNPs deve estar sob seleção.
+#' O R² ajustado é pequeno como o esperado, já que a maior parte do genoma não tem relação com o clima, e só uma fração pequena dos SNPs deve estar sob seleção.
 
 # Para comparar: o modelo cheio ajustado acima, sem descontar a estrutura neutra.
 RsquareAdj(RDAfull)
 
 #' Sem o desconto, o clima parece explicar bem mais. A diferença entre os dois valores é a variação genética que acompanha o clima e a estrutura neutra ao mesmo tempo, e que não dá para atribuir a um dos dois.
+#'
+#' O critério para escolher quantos eixos da RDA usar na busca pelos candidatos foi ficar com o menor número de eixos que, juntos, explicam pelo menos 80% da variação associada ao clima. Uma alternativa seria usar um teste de significância dos eixos.
 
 #+ fig.width=6, fig.height=4
 screeplot(RDA_env, main = "Eixos da RDA")
@@ -432,7 +448,7 @@ K_rda
 
 #' ## SNPs candidatos pela RDA
 #'
-#' Cada SNP tem uma posição nos eixos da RDA, que mede o quanto ele contribui para a relação com o clima. A maioria fica perto do centro. Os candidatos são os que ficam longe do centro, e essa distância é medida pela distância de Mahalanobis, numa versão robusta que não se deixa puxar pelos próprios pontos extremos. A função abaixo é a `rdadapt` de [Capblancq & Forester (2021)](https://doi.org/10.1111/2041-210X.13722).
+#' Cada SNP tem uma posição nos eixos da RDA, que mede o quanto ele contribui para a relação com o clima. A maioria fica perto do centro. Os candidatos são os que ficam longe do centro, e essa distância é medida pela distância de Mahalanobis. A função abaixo é a `rdadapt` de [Capblancq & Forester (2021)](https://doi.org/10.1111/2041-210X.13722), que calcula a distância de Mahalanobis e, a partir da correção pelo fator de inflação genômica, estima os valores de p.
 
 rdadapt <- function(rda, K) {
   # Posição de cada SNP nos K primeiros eixos, padronizada.
@@ -456,7 +472,7 @@ head(rdadapt_env$resultado)
 #+ fig.width=6, fig.height=4
 hist(rdadapt_env$resultado$p.values, breaks = 40, col = "grey60", border = "white", xlab = "Valor de p (corrigido)", ylab = "Número de SNPs", main = "RDA: distribuição dos valores de p")
 
-#' Este histograma é o controle de qualidade do teste. Se a maioria dos SNPs não tem relação com o clima, os valores de p deles se espalham por igual entre 0 e 1 (barras da mesma altura), e os SNPs associados aparecem como um pico junto do zero. Um histograma muito torto indicaria que a estrutura neutra não foi bem descontada.
+#' Este histograma é o controle de qualidade do teste. Se a maioria dos SNPs não tem relação com o clima, os valores de p deles se espalham por igual entre 0 e 1 (barras da mesma altura), e os SNPs associados aparecem como um pico junto do zero. Um histograma muito torto indicaria que a estrutura neutra não foi bem descontada. Ainda assim, como são dezenas de milhares de testes, os valores de p precisam ser corrigidos, como, por exemplo, com a correção de Bonferroni, que divide o limite de significância pelo número de testes.
 
 # São dezenas de milhares de testes. Com a correção de Bonferroni, o limite de 0,01 é dividido pelo número de SNPs.
 thres_env <- 0.01 / nrow(rdadapt_env$resultado)
@@ -476,7 +492,7 @@ plot(-log10(rdadapt_env$resultado$p.values), pch = 19, cex = 0.4, col = ifelse(c
 
 abline(h = -log10(thres_env), col = "red", lty = 2)
 
-#' Num gráfico de Manhattan de um genoma com cromossomos, o eixo horizontal é a posição no genoma. Aqui os loci de RAD não têm posição conhecida, então a ordem é só a das colunas. A linha vermelha é o limite de Bonferroni, e a RDA aponta `r length(outliers_RDA)` SNPs acima dela.
+#' Num gráfico de Manhattan de um genoma com cromossomos, o eixo horizontal é a posição no genoma. Aqui os loci de RAD não têm posição conhecida, então a ordem é só a das colunas do arquivo de SNPs derivado do VCFtools. A linha vermelha é o limite de Bonferroni, e a RDA aponta `r length(outliers_RDA)` SNPs acima dela. Estes são os nossos SNPs candidatos a estarem sob adaptação ao clima. Abaixo vamos também produzir um biplot para entender a distribuição dos SNPs neutros e candidatos em relação às variáveis ambientais e aos eixos da RDA.
 
 # Posição dos SNPs e das variáveis climáticas nos dois primeiros eixos da RDA.
 TAB_loci <- as.data.frame(scores(RDA_env, choices = 1:2, display = "species", scaling = "none"))
@@ -505,13 +521,13 @@ ggplot() +
 #'
 #' # LFMM
 #'
-#' O LFMM olha um SNP de cada vez. Para cada um, ajusta um modelo em que a frequência do alelo depende de uma variável ambiental e de *K* fatores latentes, que são variáveis não observadas que o próprio modelo estima e que absorvem a estrutura neutra. O número de fatores vem do roteiro 1: o *K* do sNMF.
+#' O LFMM ajusta um SNP de cada vez em um modelo em que a frequência do alelo depende de uma variável ambiental por vez e de *K* fatores latentes, que são variáveis não observadas que o próprio modelo estima e que absorvem a estrutura neutra. O número de fatores vem do roteiro 1: o *K* do sNMF.
+#'
+#' Como o método original da LFMM aceitava uma variável ambiental por vez, resumimos as quatro variáveis climáticas nos eixos de uma PCA e testamos cada SNP contra os três primeiros, um de cada vez, em análises separadas.
 #'
 #' ::: {.alternativa}
 #' **Alternativa.** O que muda quando o LFMM testa cada variável climática diretamente, em vez dos eixos de uma PCA: [o LFMM com as variáveis originais](alt_lfmm.html).
 #' :::
-#'
-#' Como o LFMM aceita uma variável ambiental por vez, resumimos as quatro variáveis climáticas nos eixos de uma PCA e testamos cada SNP contra os três primeiros.
 
 pred.pca <- rda(Env, scale = TRUE)
 
@@ -538,7 +554,7 @@ for (eixo in colnames(pred.PCs)) {
 
 round(r2_clima_estrutura, 2)
 
-#' A estrutura neutra prevê `r round(100 * r2_clima_estrutura[1])`% do primeiro eixo do clima, `r round(100 * r2_clima_estrutura[2])`% do segundo e `r round(100 * r2_clima_estrutura[3])`% do terceiro. Onde esse valor é alto, clima e história das populações variam juntos no espaço, e nenhum método consegue separar os dois por completo. Vale guardar esses números para ler os resultados do LFMM.
+#' A estrutura neutra prevê `r round(100 * r2_clima_estrutura[1])`% do primeiro eixo do clima, `r round(100 * r2_clima_estrutura[2])`% do segundo e `r round(100 * r2_clima_estrutura[3])`% do terceiro. Onde esse valor é alto, clima e história das populações (localidades) variam juntos no espaço, e nenhum método consegue separar os dois por completo. Vale guardar esses números para ler os resultados do LFMM.
 #'
 #' Antes de rodar tudo, um exemplo com um eixo só.
 
@@ -586,9 +602,11 @@ names(K_por_eixo) <- colnames(pred.PCs)
 
 K_por_eixo
 
-#' O fator de inflação genômica compara os resultados do teste com o que se esperaria se nenhum SNP tivesse relação com o clima. Perto de 1, os testes estão bem calibrados: os fatores latentes absorveram a estrutura neutra. Acima de 1, há mais SNPs com sinal do que o acaso explica, o que quase sempre é estrutura neutra que sobrou. O `lfmm2.test()` já corrige os valores de p por esse fator, de modo que o resultado final não fica inflado. No primeiro eixo do clima o fator fica bem acima de 1 com qualquer *K*. É o eixo que mais se confunde com a estrutura neutra, como a conferência acima mostrou, e separar os dois é difícil. A correção compensa, mas com um custo: nesse eixo o teste fica mais conservador, e parte dos SNPs com sinal verdadeiro deixa de aparecer.
+#' O fator de inflação genômica compara os resultados do teste com o que se esperaria se nenhum SNP tivesse relação com o clima. Perto de 1, os testes estão bem calibrados: os fatores latentes absorveram a estrutura neutra. Acima de 1, há mais SNPs com sinal do que o acaso explica, o que quase sempre é estrutura neutra que sobrou. O `lfmm2.test()` já corrige os valores de p por esse fator, de modo que o resultado final não fica inflado. No primeiro eixo do clima o fator fica bem acima de 1 com qualquer *K*. É o eixo que mais se confunde com a estrutura neutra, como a conferência acima mostrou, e separar os dois é difícil. A correção compensa, mas com um custo: nesse eixo o teste fica mais conservador, e parte dos SNPs com sinal verdadeiro pode deixar de aparecer.
 #'
 #' ## SNPs candidatos pelo LFMM
+#'
+#' Com os valores de p de cada eixo do clima, aplicamos o mesmo limite usado na RDA para definir os candidatos do LFMM.
 
 # Mesmo limite da RDA: 0,01 dividido pelo número de SNPs.
 thres_lfmm <- 0.01 / ncol(AllFreq)
@@ -626,6 +644,8 @@ plot(-log10(p_minimo), pch = 19, cex = 0.4, col = ifelse(colnames(AllFreq) %in% 
 abline(h = -log10(thres_lfmm), col = "red", lty = 2)
 
 #' # Os candidatos dos dois métodos
+#'
+#' No artigo, só os SNPs recuperados pelas duas análises foram considerados candidatos à adaptação ao clima. Aqui comparamos também as outras combinações, que são os SNPs apontados só pela RDA, só pelo LFMM e por pelo menos um dos dois métodos.
 
 # SNPs apontados pelos dois métodos.
 cand_snp_lfmm_rda <- intersect(outliers_RDA, cand_lfmm)
@@ -680,13 +700,13 @@ ggplot() +
   labs(x = "RDA 1", y = "RDA 2", title = "SNPs candidatos no espaço da RDA") +
   theme_classic()
 
-#' Os candidatos da RDA ficam, por construção, na borda da nuvem, em várias direções. Os do LFMM se concentram ao longo do segundo eixo, em dois grupos, e muitos ficam dentro da nuvem: são SNPs que o LFMM destaca e que, na RDA, não se afastam o bastante do centro. Os comuns aos dois métodos são os que estão nas pontas desse segundo eixo.
+#' Os candidatos da RDA ficam, por construção, na borda da nuvem, em várias direções. Os do LFMM se concentram ao longo do segundo eixo, em dois grupos, e muitos ficam dentro da nuvem (SNPs que o LFMM destaca e a RDA não). Os comuns aos dois métodos são os que estão nas pontas desse segundo eixo.
 #'
-#' A RDA apontou `r length(outliers_RDA)` SNPs, o LFMM `r length(cand_lfmm)`, e `r length(cand_snp_lfmm_rda)` aparecem nos dois. No artigo os números foram 82, 860 e 25. As diferenças têm duas origens: a imputação depende da rodada do sNMF, o que muda um pouco a tabela de frequências, e o artigo usou a implementação do LFMM do pacote lfmm, enquanto aqui usamos a do LEA (`lfmm2`), que é o mesmo método. Os dois métodos concordam pouco, o que é comum: eles têm pressupostos diferentes e erram de formas diferentes. Ficar com a interseção é a escolha conservadora, que troca sensibilidade por menos falsos positivos. São esses os SNPs que seguem para o próximo roteiro.
+#' A RDA apontou `r length(outliers_RDA)` SNPs, o LFMM `r length(cand_lfmm)`, e `r length(cand_snp_lfmm_rda)` aparecem nos dois. No artigo os números foram 82, 860 e 25. As diferenças têm duas origens: a imputação depende da rodada do sNMF, o que muda um pouco a tabela de frequências, e o artigo usou a implementação do LFMM do pacote lfmm, enquanto aqui usamos a do LEA (`lfmm2`), que é o mesmo método. Os dois métodos (RDA e LFMM) concordam pouco, o que é comum já que eles têm pressupostos diferentes e tipos de limitações diferentes. Ficar com a interseção é a escolha conservadora, que troca sensibilidade por menos falsos positivos.
 #'
 #' # Como é um SNP candidato no mapa
 #'
-#' Um valor de p diz pouco sobre o que está acontecendo. Para ver o padrão, pegamos alguns SNPs da interseção e desenhamos a frequência do alelo em cada população.
+#' Os valores de p não são muito informativos sozinhos. Para ver o padrão de variação genética adaptativa potencial, a partir de alguns SNPs da interseção podemos desenhar a frequência do alelo em cada população (localidade).
 
 # Valor de p da RDA de cada SNP, com o nome do SNP.
 p_rda <- rdadapt_env$resultado$p.values
@@ -724,9 +744,11 @@ ggplot() +
   theme_classic() +
   theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5))
 
-#' Cada painel é um SNP e cada ponto é uma população (localidade). A cor é a frequência do alelo: amarelo onde todos os indivíduos o carregam, roxo onde ninguém o carrega. Em cada um desses SNPs o alelo é comum numa parte da distribuição e raro ou ausente no resto. Compare esses mapas com os das variáveis climáticas, mais acima, e com o mapa de ancestralidade do roteiro 1. Quando o padrão de um SNP lembra o de um grupo genético, clima e história são difíceis de separar, mesmo depois da correção pela estrutura neutra. Por isso esses SNPs são chamados de candidatos: a associação com o clima é um indício de adaptação, não uma prova.
+#' Cada painel representa um SNP e cada ponto representa uma população (localidade). A cor é a frequência do alelo, em amarelo onde todos os indivíduos carregam o alelo e em roxo onde ninguém o carrega. Em cada um desses SNPs o alelo pode ser comum em uma parte da distribuição e raro ou ausente no resto. Compare esses mapas com os das variáveis climáticas, mais acima, e com o mapa de ancestralidade do roteiro 1. Quando o padrão de um SNP lembra o de um grupo genético, temos a indicação de que clima e história são difíceis de separar, mesmo depois da correção pela estrutura neutra. Por isso esses SNPs são chamados de candidatos, já que a associação com o clima é apenas um indício de adaptação.
 #'
 #' # O que foi gravado e o que vem depois
+#'
+#' Para terminar, gravamos o que o próximo roteiro vai usar.
 
 # Tudo o que o próximo roteiro precisa, num arquivo só: frequências, coordenadas, clima, escalas e as listas de candidatos.
 saveRDS(list(AllFreq = AllFreq, Coordinates = Coordinates, Env = Env, center_env = center_env, scale_env = scale_env, selected_bio_var = selected_bio_var, outliers_RDA = outliers_RDA, cand_lfmm = cand_lfmm, cand_snp_lfmm_rda = cand_snp_lfmm_rda), file.path(out_dir, "resultados_GEA.rds"))
@@ -738,6 +760,8 @@ write.csv(data.frame(SNP = union(outliers_RDA, cand_lfmm), RDA = union(outliers_
 
 cat("Salvo em: ", file.path(out_dir, "SNPs_candidatos.csv"), "\n", sep = "")
 
-#' O próximo roteiro usa os SNPs candidatos para descrever a variação genética associada ao clima: refaz a RDA só com eles, agrupa as populações em genótipos adaptados a climas diferentes e projeta esse resultado no mapa.
+#' O próximo roteiro usa os SNPs candidatos para descrever a variação genética associada ao clima. Refazemos a RDA só com eles, agrupamos as populações (localidades) em genótipos adaptados a climas diferentes e projetamos esse resultado espacialmente.
 #'
-#' Um passo que fica para depois é descobrir em que região do genoma está cada SNP candidato. Para isso é preciso a sequência de cada locus, que está nos arquivos de saída do iPyrad (o arquivo `.loci`), e uma busca dessas sequências em genomas anotados.
+#' ::: {.alternativa}
+#' **Alternativa.** Em que região do genoma está cada SNP candidato, e se ela fica perto de algum gene conhecido: [procurar os candidatos em genomas de referência](alt_blast_candidatos.html).
+#' :::

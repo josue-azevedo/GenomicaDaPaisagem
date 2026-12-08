@@ -5,12 +5,10 @@
 library(sf)    # dados vetoriais (pontos, linhas, polígonos)
 library(png)   # ler imagens .png
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
-
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
-
-setwd(base_dir)
+# Este arquivo deve ser rodado com o R já na pasta do projeto (a que contém as pastas "dados" e "roteiros"). Se não estiver, vá para ela antes, com setwd().
+if (!dir.exists("roteiros") | !dir.exists("dados")) {
+  stop("O R não está na pasta do projeto. Use setwd() para ir até ela e rode de novo.")
+}
 
 # Registros de ocorrência conhecidos do gênero. O separador de colunas é ponto e vírgula e o decimal é vírgula, por isso read.csv2().
 registros <- read.csv2(file.path("dados", "kentropyx", "registros_ocorrencia_Kentropyx.csv"))

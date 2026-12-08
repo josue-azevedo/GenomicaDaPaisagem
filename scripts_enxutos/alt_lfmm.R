@@ -7,10 +7,11 @@
 
 library(LEA)       # LFMM
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Troque pelo caminho dela no seu computador.
+base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
+# No Mac e no Linux o caminho tem esta forma:
+# base_dir <- "/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
 setwd(base_dir)
 

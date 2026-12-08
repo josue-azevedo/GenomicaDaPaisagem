@@ -14,10 +14,11 @@ library(robust)    # distância de Mahalanobis robusta
 library(qvalue)    # correção para testes múltiplos
 library(ggplot2)   # figuras
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Troque pelo caminho dela no seu computador.
+base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
+# No Mac e no Linux o caminho tem esta forma:
+# base_dir <- "/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
 setwd(base_dir)
 
@@ -60,7 +61,7 @@ kentropyx_RAD_coor <- kentropyx_RAD_coor[match(rownames(genotipes_t), kentropyx_
 all(kentropyx_RAD_coor$Sample_ID_full == rownames(genotipes_t))
 
 # -----------------------------------------------------------------------
-# Preencher os dados faltantes
+# Preencher os dados faltantes: imputação de dados {#preencher-os-dados-faltantes}
 # -----------------------------------------------------------------------
 
 # O LEA grava a matriz imputada ao lado do arquivo de entrada. Para ela ficar na pasta deste roteiro, copiamos o arquivo .lfmm para cá.

@@ -9,6 +9,10 @@
 #'     css: estilo.css
 #' ---
 #'
+#' ::: {.em-construcao}
+#' **Página em revisão.** O texto desta página ainda precisa ser conferido por completo pelo autor.
+#' :::
+#'
 #' No roteiro 2, o LFMM testa cada SNP contra os eixos de uma PCA do clima, como no artigo. Uma pergunta natural é: por que não testar cada variável climática diretamente? Esta página faz isso, com os mesmos dados, e compara o resultado com o da rota principal.
 #'
 #' Ela usa o que o roteiro 2 gravou. Rode o roteiro 2 antes.
@@ -17,12 +21,16 @@
 
 library(LEA)       # LFMM
 
-# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Deixe SEM # só a linha do seu computador.
-base_dir <- "/Users/josue/Library/CloudStorage/Dropbox/5Professor_UFAM/INCT/GenomicaDaPaisagem"
+#+ eval=FALSE
+# base_dir é a pasta do projeto, a que contém as pastas "dados" e "roteiros". Troque pelo caminho dela no seu computador.
+base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
-# base_dir <- "C:/Users/SeuNome/Documents/GenomicaDaPaisagem"
+# No Mac e no Linux o caminho tem esta forma:
+# base_dir <- "/Users/SeuNome/Documents/GenomicaDaPaisagem"
 
 setwd(base_dir)
+
+#+ eval=TRUE
 
 #' # O que vem do roteiro 2
 
