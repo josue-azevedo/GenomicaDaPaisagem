@@ -4,7 +4,7 @@
 // 2. abaixo do título, indica o artigo em que o tutorial se baseia;
 // 3. no fim de cada roteiro, põe os links para o roteiro anterior e para o próximo.
 // 4. no fim de todas as páginas, põe a declaração de uso de IA.
-// 5. no fim de todas as páginas, menos a inicial, põe o logo do INCT-GB (a imagem vem do gerador, em logo_do_inct).
+// 5. no topo do índice lateral de todas as páginas, põe o logo do INCT-GB (a imagem vem do gerador, em logo_do_inct); numa página sem índice lateral, o logo entra acima do título.
 window.addEventListener("load", function () {
 
   var pagina = decodeURIComponent(window.location.pathname.split("/").pop());
@@ -66,6 +66,20 @@ window.addEventListener("load", function () {
     cabecalho.appendChild(citar);
   }
 
+  // 5. Logo do INCT-GB, pequeno: acima de tudo no índice lateral. Numa página sem índice lateral, entra acima do título.
+  if (typeof logo_do_inct !== "undefined") {
+    var selo = document.createElement("a");
+    selo.href = "https://github.com/inct-gb";
+    selo.className = "logo-inct-lateral";
+    selo.innerHTML = '<img src="' + logo_do_inct + '" alt="INCT Genômica da Biodiversidade (INCT-GB)">';
+    if (indice) {
+      indice.insertBefore(selo, indice.firstChild);
+    } else if (cabecalho) {
+      selo.className += " logo-inct-sem-indice";
+      cabecalho.parentNode.insertBefore(selo, cabecalho);
+    }
+  }
+
   var corpo = document.querySelector(".toc-content") || document.querySelector(".main-container");
 
   if (!corpo) return;
@@ -75,17 +89,9 @@ window.addEventListener("load", function () {
   declaracao.className = "declaracao-ia";
   declaracao.innerHTML = '<strong>Declaração de uso de IA.</strong> Os roteiros foram produzidos a partir dos códigos e scripts originais do autor, usados em <a href="https://doi.org/10.1111/ddi.13860">Azevedo et al. (2024)</a>, e atualizados com o auxílio de modelos Claude, da Anthropic (Claude Opus 5.5 e Claude Fable 5.2, no aplicativo Claude e no Claude Code), usados para escrever e testar o código e para redigir versões iniciais dos textos. O autor revisou o conteúdo e é responsável por ele. As páginas que ainda estão em revisão trazem um aviso no topo.';
 
-  // 5. Logo do INCT-GB. A página inicial já traz o logo no topo, então fica sem ele no fim.
-  var selo = document.createElement("div");
-  selo.className = "rodape-inct";
-  if (typeof logo_do_inct !== "undefined" && pagina !== "index.html") {
-    selo.innerHTML = '<a href="https://github.com/inct-gb"><img src="' + logo_do_inct + '" alt="INCT Genômica da Biodiversidade (INCT-GB)"></a>';
-  }
-
   // 3. Rodapé com o roteiro anterior e o próximo. Só nas páginas da lista.
   if (posicao === -1) {
     corpo.appendChild(declaracao);
-    corpo.appendChild(selo);
     return;
   }
 
@@ -109,6 +115,4 @@ window.addEventListener("load", function () {
   corpo.appendChild(rodape);
 
   corpo.appendChild(declaracao);
-
-  corpo.appendChild(selo);
 });

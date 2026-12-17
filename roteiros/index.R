@@ -12,8 +12,6 @@
 #'     css: estilo.css
 #' ---
 #'
-#' <a href="https://github.com/inct-gb"><img src="figuras/logo_inct_gb.png" alt="INCT Genômica da Biodiversidade (INCT-GB)" class="logo-inct-topo"></a>
-#'
 #' # Apresentação
 #'
 #' Este tutorial mostra, passo a passo, como fazer análises de genômica da paisagem em organismos terrestres. Ele foi desenvolvido com base no artigo de [Azevedo et al. (2024)](https://doi.org/10.1111/ddi.13860) e usa como exemplo um lagarto terrestre das florestas da Amazônia e do norte da Mata Atlântica, *Kentropyx calcarata*. Cada roteiro é um script de R comentado. As páginas mostram o mesmo script com o texto completo, as figuras e os resultados. Os scripts e os dados estão no [repositório](https://github.com/josue-azevedo/GenomicaDaPaisagem).

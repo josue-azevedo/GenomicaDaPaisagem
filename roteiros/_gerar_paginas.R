@@ -34,7 +34,7 @@ for (roteiro in principais) {
 
 navegacao <- file.path(tempdir(), "navegacao.html")
 
-# Logo do INCT-GB para o fim das páginas. A imagem entra embutida no próprio código, para a página não depender de um arquivo à parte.
+# Logo do INCT-GB para o topo do índice lateral de todas as páginas. A imagem entra embutida no próprio código, para a página não depender de um arquivo à parte.
 logo_do_inct <- knitr::image_uri(file.path("roteiros", "figuras", "logo_inct_gb_pequeno.png"))
 
 writeLines(c("<script>", paste0("var roteiros_do_tutorial = [", paste(itens, collapse = ", "), "];"), paste0('var logo_do_inct = "', logo_do_inct, '";'), readLines(file.path("roteiros", "_navegacao.js"), encoding = "UTF-8"), "</script>"), navegacao, useBytes = TRUE)
