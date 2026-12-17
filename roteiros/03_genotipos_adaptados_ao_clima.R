@@ -1,7 +1,7 @@
 #' ---
 #' title: "3. Mapeando genótipos adaptados ao clima"
-#' subtitle: "Genômica da paisagem com *Kentropyx calcarata*"
-#' author: "Josué Azevedo"
+#' subtitle: "Genômica da paisagem em organismos terrestres"
+#' author: "Josué A. R. Azevedo"
 #' date: "`r format(Sys.Date(), '%d/%m/%Y')`"
 #' lang: pt-BR
 #' output:

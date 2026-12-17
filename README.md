@@ -1,10 +1,10 @@
-# Genômica da paisagem com *Kentropyx calcarata*
+# Genômica da paisagem em organismos terrestres
 
 **O tutorial completo, com texto, figuras e resultados, está no site: [josue-azevedo.github.io/GenomicaDaPaisagem](https://josue-azevedo.github.io/GenomicaDaPaisagem/)**
 
 Este repositório guarda os scripts de R e os dados do tutorial. O site mostra os mesmos scripts rodados do início ao fim. O melhor caminho é ler o site e ir rodando o script correspondente no seu computador.
 
-O tutorial refaz, passo a passo, as análises de genômica da paisagem de [Azevedo et al. (2024, *Diversity and Distributions*)](https://doi.org/10.1111/ddi.13860) com o lagarto *Kentropyx calcarata*: da tabela de SNPs aos grupos genéticos, aos SNPs associados ao clima e ao que se espera deles sob o clima futuro.
+O tutorial mostra, passo a passo, como fazer análises de genômica da paisagem em organismos terrestres: da tabela de SNPs aos grupos genéticos, aos SNPs associados ao clima e ao que se espera deles sob o clima futuro. Ele foi desenvolvido com base no artigo de [Azevedo et al. (2024, *Diversity and Distributions*)](https://doi.org/10.1111/ddi.13860) e usa como exemplo um lagarto terrestre das florestas da Amazônia e do norte da Mata Atlântica, *Kentropyx calcarata*.
 
 **Como citar:** Azevedo, J. A. R., Faurby, S., Colli, G. R., Antonelli, A., & Werneck, F. P. (2024). Deforestation limits evolutionary rescue under climate change in Amazonian lizards. *Diversity and Distributions*, 30(7), e13860. https://doi.org/10.1111/ddi.13860
 
@@ -14,7 +14,7 @@ O tutorial refaz, passo a passo, as análises de genômica da paisagem de [Azeve
 
 # O passo a passo
 
-A partir da tabela de SNPs, o tutorial segue esta sequência. Os quatro primeiros passos já têm roteiro; o último está em preparação.
+A partir da tabela de SNPs (que podem ter vindo do sequenciamento de genomas completos ou de métodos de representação reduzida, como o RAD-seq), o tutorial segue esta sequência. Os quatro primeiros passos já têm roteiro; o último está em preparação.
 
 ![Sequência do tutorial](roteiros/figuras/fluxo_geral.svg)
 

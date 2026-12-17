@@ -1,7 +1,7 @@
 #' ---
 #' title: "1. Estrutura genética a partir de SNPs"
-#' subtitle: "Genômica da paisagem com *Kentropyx calcarata*"
-#' author: "Josué Azevedo"
+#' subtitle: "Genômica da paisagem em organismos terrestres"
+#' author: "Josué A. R. Azevedo"
 #' date: "`r format(Sys.Date(), '%d/%m/%Y')`"
 #' lang: pt-BR
 #' output:
@@ -18,7 +18,7 @@
 #'
 #' # Introdução
 #'
-#' Este tutorial começa onde o [guia de dados genômicos do INCT-GB](https://github.com/inct-gb/GuiaDadosGenomicos_INCT-GB) termina: você já tem uma tabela de SNPs e quer saber o que ela diz sobre a relação da espécie com a paisagem e o clima. A pergunta final é se as populações têm variação genética que permita persistir frente a diferentes cenários de mudanças climáticas.
+#' Este tutorial começa onde o [guia de dados genômicos do INCT-GB](https://github.com/inct-gb/GuiaDadosGenomicos_INCT-GB) termina: você já tem uma tabela de SNPs (que podem ter vindo do sequenciamento de genomas completos ou de métodos de representação reduzida, como o RAD-seq) e quer saber o que ela diz sobre a relação da espécie com a paisagem e o clima. A pergunta final é se as populações têm variação genética que permita persistir frente a diferentes cenários de mudanças climáticas.
 #'
 #' O exemplo é *Kentropyx calcarata*, um lagarto da família Teiidae que vive em florestas das terras baixas da Amazônia e do norte da Mata Atlântica. Os dados e o pipeline analítico são os de Azevedo et al. (2024, *Diversity and Distributions*, [doi:10.1111/ddi.13860](https://doi.org/10.1111/ddi.13860)), que eu adapto neste tutorial.
 #'

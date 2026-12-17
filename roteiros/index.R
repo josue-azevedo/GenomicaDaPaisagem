@@ -1,7 +1,7 @@
 #' ---
-#' title: "Genômica da paisagem com *Kentropyx calcarata*"
+#' title: "Genômica da paisagem em organismos terrestres"
 #' subtitle: "Um tutorial passo a passo, da estrutura genética à associação entre genoma e ambiente"
-#' author: "Josué Azevedo"
+#' author: "Josué A. R. Azevedo"
 #' date: "`r format(Sys.Date(), '%d/%m/%Y')`"
 #' lang: pt-BR
 #' output:
@@ -12,15 +12,17 @@
 #'     css: estilo.css
 #' ---
 #'
+#' <a href="https://github.com/inct-gb"><img src="figuras/logo_inct_gb.png" alt="INCT Genômica da Biodiversidade (INCT-GB)" class="logo-inct-topo"></a>
+#'
 #' # Apresentação
 #'
-#' Este tutorial refaz, passo a passo, as análises de genômica da paisagem de [Azevedo et al. (2024)](https://doi.org/10.1111/ddi.13860) com o lagarto *Kentropyx calcarata*. Cada roteiro é um script de R comentado. As páginas mostram o mesmo script com o texto completo, as figuras e os resultados. Os scripts e os dados estão no [repositório](https://github.com/josue-azevedo/GenomicaDaPaisagem).
+#' Este tutorial mostra, passo a passo, como fazer análises de genômica da paisagem em organismos terrestres. Ele foi desenvolvido com base no artigo de [Azevedo et al. (2024)](https://doi.org/10.1111/ddi.13860) e usa como exemplo um lagarto terrestre das florestas da Amazônia e do norte da Mata Atlântica, *Kentropyx calcarata*. Cada roteiro é um script de R comentado. As páginas mostram o mesmo script com o texto completo, as figuras e os resultados. Os scripts e os dados estão no [repositório](https://github.com/josue-azevedo/GenomicaDaPaisagem).
 #'
 #' ![](figuras/introducao_amostragem.png)
 #'
 #' # O passo a passo
 #'
-#' A partir da tabela de SNPs, o tutorial segue esta sequência. Os quatro primeiros passos já têm roteiro; o último está em preparação.
+#' A partir da tabela de SNPs (que podem ter vindo do sequenciamento de genomas completos ou de métodos de representação reduzida, como o RAD-seq), o tutorial segue esta sequência. Os quatro primeiros passos já têm roteiro; o último está em preparação.
 #'
 #' ![](figuras/fluxo_geral_0.svg)
 #'
